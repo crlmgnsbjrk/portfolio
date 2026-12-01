@@ -379,14 +379,14 @@ main:has(.portrait){ padding-top: clamp(64px, 9vw, 128px); padding-bottom: clamp
 
 /* Typeface pages (type-<slug>.html): the old specimen widgets from type.css, on the light page */
 .type-face{ --muted: rgba(0,0,0,.5); --line: rgba(0,0,0,.15); --card: rgba(0,0,0,.04); padding: 0 var(--edge); }
-.type-face .face-link{ padding: clamp(24px, 3vw, 48px) 0 12px; border-top: 0; }
-.type-face .face-name{ font-size: clamp(64px, 12vw, 200px); line-height: .9; letter-spacing: -0.02em; }
+.type-face .face-link{ padding: clamp(24px, 3vw, 48px) 0 clamp(16px, 2vw, 28px); border-top: 0; }
+.type-face .face-name{ font-size: clamp(64px, 12vw, 200px); line-height: 1.1; letter-spacing: 0; }  /* room for the descenders above the rule; the font's own spacing */
 .type-face .face-pager{ display: flex; justify-content: space-between; }
 
 /* Typeface page top: the name, then one ruled row: kind, six facts, the light/dark switch */
-.type-face .type-hero{ display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: baseline; padding: 12px 0 0; margin-bottom: clamp(64px, 8vw, 120px); border-top: 1px solid var(--line); overflow: visible; }
+.type-face .type-hero{ display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: baseline; padding: 16px 0 0; margin-bottom: clamp(64px, 8vw, 120px); border-top: 1px solid var(--line); overflow: visible; }
 .type-face .type-kicker{ grid-column: 1 / 3; margin: 0; font-family: "Newsreader", Georgia, serif; font-size: 18px; color: var(--text); }
-.type-face .type-facts{ grid-column: 3 / 12; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gap); font-family: "Inter", system-ui, sans-serif; font-size: 13px; line-height: 1.35; }
+.type-face .type-facts{ grid-column: 3 / 12; display: flex; justify-content: space-between; gap: var(--gap); white-space: nowrap; font-family: "Inter", system-ui, sans-serif; font-size: 13px; line-height: 1.35; }
 .type-face .type-facts dt{ color: var(--muted); }
 .theme-toggle{ grid-column: 12 / 13; justify-self: end; padding: 0; border: 0; background: none; color: var(--text); font: 13px/1.35 "Inter", system-ui, sans-serif; cursor: pointer; }
 .theme-toggle::before{ content: ""; display: inline-block; width: .7em; height: .7em; margin-right: .45em; border: 1px solid currentColor; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); vertical-align: -.05em; }
@@ -394,7 +394,7 @@ main:has(.portrait){ padding-top: clamp(64px, 9vw, 128px); padding-bottom: clamp
 @media (max-width: 720px){
   .type-face .type-kicker{ grid-column: 1 / 9; }
   .theme-toggle{ grid-column: 9 / 13; grid-row: 1; }
-  .type-face .type-facts{ grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; margin-top: 16px; }
+  .type-face .type-facts{ grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; margin-top: 16px; white-space: normal; }
 }
 
 /* Dark mode (typeface pages, switched by .theme-toggle; script.js remembers it per visitor) */
