@@ -278,11 +278,11 @@ main:has(.portrait){ padding-top: clamp(64px, 9vw, 128px); padding-bottom: clamp
 .tile-big{ grid-column: 7 / 13; grid-row: 2 / 4; }
 .tile-big img{ aspect-ratio: auto; }  /* fills the height of the two small rows */
 /* One tall image that breaks the rows: as wide as the small tiles, hanging below the big one */
-.tile-tall{ grid-column: 4 / 7; grid-row: 3 / span 2; align-self: start; width: 50%; }  /* half size, same 1:2 shape */
-.tile-tall img{ display: block; width: 100%; height: auto; aspect-ratio: 1 / 2; object-fit: cover; background: rgba(0,0,0,.06); }
+.tile-tall{ grid-column: 4 / 7; grid-row: 3 / span 2; align-self: start; }
+.tile-tall img{ display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; background: rgba(0,0,0,.06); }
 @media (max-width: 720px){
   .work-grid{ --gap: 12px; row-gap: 24px; }
   .tile[class*="tile-"]{ grid-column: 1 / -1; grid-row: auto; }
   .tile-big img{ aspect-ratio: 3 / 2; }
-  .tile-tall{ grid-column: 4 / 10; grid-row: auto; width: auto; }  /* phones: a narrow strip in the middle */
+  .tile-tall{ grid-column: 4 / 10; grid-row: auto; }  /* phones: a narrow strip in the middle */
 }
