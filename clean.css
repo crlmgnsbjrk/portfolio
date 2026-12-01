@@ -258,13 +258,10 @@ main:has(.portrait){ padding-top: clamp(64px, 9vw, 128px); padding-bottom: clamp
   .contact-info{ order: -1; margin-bottom: 40px; }
 }
 
-/* Work: presentation grid. Title left, two text columns right; four equal tiles left,
+/* Work: start-page intro, then a presentation grid: four equal tiles left,
    one big tile right spanning both rows; one-line captions, all on shared lines */
-.work-grid{ --gap: 32px; row-gap: 32px; padding-top: clamp(48px, 6vw, 96px); padding-bottom: var(--edge); }
-.work-grid h1{ grid-column: 1 / 7; margin: 0 0 clamp(64px, 10vw, 160px); font-family: "Newsreader", Georgia, serif; font-size: clamp(32px, 3vw, 44px); font-weight: 400; line-height: 1.05; }
-.work-lead{ margin: 0; font-size: 15px; line-height: 1.35; }
-.work-lead:nth-of-type(1){ grid-column: 7 / 10; }
-.work-lead:nth-of-type(2){ grid-column: 10 / 13; }
+.work-grid{ --gap: 32px; row-gap: 32px; padding-bottom: var(--edge); }
+.work-grid .intro{ margin-bottom: clamp(32px, 6vw, 96px); }  /* same intro as the start page; the row gap adds the rest */
 .tile{ display: flex; flex-direction: column; }
 .tile picture{ display: block; }
 .tile img{ display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: rgba(0,0,0,.06); }
@@ -280,8 +277,6 @@ main:has(.portrait){ padding-top: clamp(64px, 9vw, 128px); padding-bottom: clamp
 .tile-big img{ height: 100%; aspect-ratio: auto; }  /* fills both rows, so its bottom meets the lower small tiles */
 @media (max-width: 720px){
   .work-grid{ --gap: 12px; row-gap: 24px; }
-  .work-grid h1{ grid-column: 1 / -1; margin-bottom: 0; }
-  .work-lead:nth-of-type(n){ grid-column: 1 / -1; }
   .tile[class*="tile-"]{ grid-row: auto; }
   .tile-big{ grid-column: 1 / -1; }
   .tile-big img{ aspect-ratio: 16 / 10; }
