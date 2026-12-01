@@ -258,25 +258,32 @@ main:has(.portrait){ padding-top: clamp(64px, 9vw, 128px); padding-bottom: clamp
   .contact-info{ order: -1; margin-bottom: 40px; }
 }
 
-/* Work: one big row of projects that scrolls sideways, bleeding off the right edge */
-.work{ padding-bottom: 0; }
-.work .intro{ grid-column: 1 / 5; margin: clamp(48px, 6vw, 96px) 0 48px; font-size: 18px; line-height: 1.25; }  /* small lead, so the row gets the height */
-.work-row{
-  display: flex; gap: var(--gap);
-  overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--edge);
-  padding: 0 var(--edge) 24px;
-  scrollbar-width: thin;
-}
-.project{ flex: 0 0 clamp(260px, min(30vw, calc((100vh - 360px) * .8)), 560px); scroll-snap-align: start; }  /* image and caption fit in the first view */
-.project img{ display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: rgba(0,0,0,.04); }
-.project-title{ display: block; margin-top: 12px; font-family: "Newsreader", Georgia, serif; font-size: 18px; line-height: 1.2; }
-.project-name{ text-transform: uppercase; letter-spacing: 0.02em; }
-.project-title em, .project-role, .project-specs em{ font-family: "Newsreader", Georgia, serif; font-style: italic; }
-.project-role{ display: block; font-size: 15px; }
-.project-specs{ display: flex; justify-content: space-between; gap: var(--gap); margin-top: 16px; font-size: 13px; line-height: 1.35; }
-.project-specs em{ text-align: right; }
-.project:hover .project-name{ color: var(--link-color); }
+/* Work: presentation grid with 32px gaps; title and two text columns on top, four small tiles and one big */
+.work-grid{ --gap: 32px; row-gap: 32px; padding-top: clamp(48px, 6vw, 96px); padding-bottom: var(--edge); }
+.work-grid h1{ grid-column: 1 / 7; margin: 0 0 clamp(64px, 10vw, 160px); font-family: "Newsreader", Georgia, serif; font-size: clamp(32px, 3.5vw, 52px); font-weight: 400; line-height: 1.05; }
+.work-lead{ margin: 0; font-size: 15px; line-height: 1.35; }
+.work-lead:nth-of-type(1){ grid-column: 7 / 10; }
+.work-lead:nth-of-type(2){ grid-column: 10 / 13; }
+.tile{ display: flex; flex-direction: column; }
+.tile picture{ display: block; }
+.tile img{ display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: rgba(0,0,0,.06); }
+.tile-big picture{ flex: 1; }
+.tile-big img{ height: 100%; }
+.tile-cap{ margin-top: 8px; font-size: 13px; line-height: 1.35; }
+.tile-cap strong{ font-weight: 500; }
+.tile:hover .tile-cap strong{ color: var(--link-color); }
+.tile-s1{ grid-column: 1 / 4; grid-row: 2; }
+.tile-s2{ grid-column: 4 / 7; grid-row: 2; }
+.tile-s3{ grid-column: 1 / 4; grid-row: 3; }
+.tile-s4{ grid-column: 4 / 7; grid-row: 3; }
+.tile-big{ grid-column: 7 / 13; grid-row: 2 / 4; }
+.tile-big img{ aspect-ratio: auto; }  /* fills the height of the two small rows */
+.tile-note{ justify-content: flex-end; aspect-ratio: 3 / 2; padding-bottom: 21px; font-size: 13px; color: rgba(0,0,0,.5); }
 @media (max-width: 720px){
-  .project{ flex-basis: 78vw; }
-  .work .intro{ grid-column: 1 / -1; }
+  .work-grid{ --gap: 12px; row-gap: 24px; }
+  .work-grid h1{ grid-column: 1 / -1; margin-bottom: 0; }
+  .work-lead:nth-of-type(n){ grid-column: 1 / -1; }
+  .tile[class*="tile-"]{ grid-column: 1 / -1; grid-row: auto; }
+  .tile-big img{ aspect-ratio: 3 / 2; }
+  .tile-note{ display: none; }
 }
