@@ -432,5 +432,6 @@ main:has(.portrait){ padding-top: clamp(64px, 9vw, 128px); padding-bottom: clamp
 .pic{ break-inside: avoid; margin: 0 0 32px; }
 .pic img{ display: block; width: 100%; height: auto; }
 .pic-ph{ background: rgba(0,0,0,.06); }
+:root[data-theme="dark"] .pic-ph{ background: rgba(242, 241, 236, .07); }  /* Pics is a dark page */
 @media (max-width: 1000px){ .pics-grid{ columns: 3; } }
 @media (max-width: 720px){ .pics-grid{ columns: 2; column-gap: 12px; } .pic{ margin-bottom: 12px; } }
