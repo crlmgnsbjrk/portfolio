@@ -23,8 +23,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz@0,6..72;1,6..72&display=swap">
   <link rel="stylesheet" href="/type.css?v=a339d5d0">
-  <link rel="stylesheet" href="/clean.css?v=94">
-  <script src="/script.js?v=34" defer></script>
+  <link rel="stylesheet" href="/clean.css?v=96">
+  <script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>  <!-- before paint: no light flash -->
+  <script src="/script.js?v=35" defer></script>
   <script src="/type.js?v=16" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -58,6 +59,7 @@
           <div><dt>License</dt><dd>Free, SIL Open Font License</dd></div>
           <div><dt>Design</dt><dd>Carl Magnus Björk</dd></div>
         </dl>
+        <button class="theme-toggle" type="button" aria-pressed="false">Dark</button>
       </section>
 
       <section class="type-about">

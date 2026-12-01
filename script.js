@@ -480,6 +480,27 @@
   initMenu();
   initFooterMarquee();
   initWorkRow();
+  initThemeToggle();
+
+  // Typeface pages: a light/dark switch, remembered per visitor (the head sets it before paint)
+  function initThemeToggle() {
+    const button = document.querySelector(".theme-toggle");
+    if (!button) return;
+    const root = document.documentElement;
+    const sync = () => {
+      const dark = root.dataset.theme === "dark";
+      button.setAttribute("aria-pressed", String(dark));
+      button.textContent = dark ? "Light" : "Dark";
+    };
+    button.addEventListener("click", () => {
+      const dark = root.dataset.theme !== "dark";
+      if (dark) root.dataset.theme = "dark";
+      else delete root.dataset.theme;
+      try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+      sync();
+    });
+    sync();
+  }
 
   // Clean Work page: a normal mouse wheel scrolls the project row sideways until it reaches an end
   function initWorkRow() {
