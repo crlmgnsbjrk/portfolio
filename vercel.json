@@ -9,7 +9,12 @@
     },
     {
       "source": "/pics",
-      "destination": "/stills",
+      "destination": "/frames",
+      "permanent": false
+    },
+    {
+      "source": "/stills",
+      "destination": "/frames",
       "permanent": false
     }
   ],
