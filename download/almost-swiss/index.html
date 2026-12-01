@@ -19,45 +19,51 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=101">
   <link rel="stylesheet" href="/type.css?v=a339d5d0">
-  <script src="/script.js?v=30" defer></script>
-  <script src="/type.js?v=16" defer></script>
+  <!-- shortcut: font test via Google Fonts; self-host in /fonts if we keep them -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz@0,6..72;1,6..72&display=swap">
+  <link rel="stylesheet" href="/clean.css?v=107">
+  <script src="/script.js?v=35" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 
-<body class="type-page">
-  <div class="wrap">
-    <header class="site-header">
-      <div class="brand">
-        <strong><a href="/">⌬ &nbsp;ϲ.ɱ.ɓʝöɾκ ⎯ studio</a></strong>
+<body>
+  <header class="site-header grid">
+    <a class="name" href="/">Carl Magnus Björk</a>
+    <nav id="site-menu">
+      <a href="/work">Work</a>
+      <a href="/type" aria-current="page">Type</a>
+      <a href="/about">About</a>
+      <a href="/stills">Stills</a>
+      <a class="nav-labs" href="/labs">Labs</a>
+    </nav>
+    <a class="labs" href="/labs">Labs</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"></button>
+  </header>
+
+  <main class="grid">
+    <h1 class="intro" style="font-family:'Almost Swiss', sans-serif">Downloading Almost Swiss…</h1>
+    <div class="caption">
+      <a href="/downloads/almost-swiss-1.000.zip?v=2" download>Download again</a>
+      <span>ZIP, 600 KB, <a href="https://openfontlicense.org" target="_blank" rel="noopener">SIL Open Font License 1.1</a></span>
+      <a class="arrow" href="/type-almost-swiss">Back to Almost Swiss ↗</a>
+    </div>
+    <script>
+      window.setTimeout(() => { window.location.href = "/downloads/almost-swiss-1.000.zip?v=2"; }, 1200);
+    </script>
+  </main>
+
+  <div class="info grid">
+    <footer class="site-footer">
+      <div class="footer-track">
+        <span>© 2026 Carl Magnus Björk</span>
+        <a href="mailto:hello@cmbjork.com">hello@cmbjork.com</a>
+        <a href="https://www.linkedin.com/in/mgnsbjrk/">LinkedIn</a>
+        <span>Stockholm <time id="stockholm-time" datetime=""></time></span>
       </div>
-      <nav>
-        <a href="/work">Work</a>
-        <a href="/type" class="active">Type</a>
-        <a href="/about">About</a>
-        <a href="/stills">Stills</a>
-        <span class="nav-sep" aria-hidden="true">⎯</span>
-        <a href="/labs">[ Labs ]</a>
-      </nav>
-    </header>
-
-    <main class="type type-download" style="--face:'Almost Swiss'">
-      <section class="type-license download-start">
-        <h1 class="type-statement">Downloading Almost Swiss…</h1>
-        <p class="download-meta">ZIP · 600 KB · <a href="https://openfontlicense.org" target="_blank" rel="noopener">SIL Open Font License 1.1</a> · If it doesn’t start, <a href="/downloads/almost-swiss-1.000.zip?v=2" download>download it here</a>.</p>
-        <p class="download-meta"><a href="/type-almost-swiss">← Back to Almost Swiss</a></p>
-      </section>
-      <script>
-        window.setTimeout(() => { window.location.href = "/downloads/almost-swiss-1.000.zip?v=2"; }, 1200);
-      </script>
-
-      <footer>
-        <div>© <span id="y">2026</span> Carl Magnus Björk</div>
-        <marquee class="contact-marquee" scrollamount="3">Creative Director at Greenely <span class="tick" aria-hidden="true">✺</span> <a href="mailto:hello@cmbjork.com">hello@cmbjork.com</a> <span class="tick" aria-hidden="true">✴︎</span> <a href="https://www.linkedin.com/in/mgnsbjrk/">linkedin.com/mgnsbjrk</a> <span class="tick" aria-hidden="true">⚡︎</span> Stockholm, Sweden <span class="tick" aria-hidden="true">☯︎</span> Press T for text mode <span class="tick" aria-hidden="true">♥︎</span></marquee>
-      </footer>
-    </main>
+    </footer>
   </div>
-
 </body>
 </html>

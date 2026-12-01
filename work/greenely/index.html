@@ -18,46 +18,44 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=101">
-  <script src="/script.js?v=30" defer></script>
+  <!-- shortcut: font test via Google Fonts; self-host in /fonts if we keep them -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz@0,6..72;1,6..72&display=swap">
+  <link rel="stylesheet" href="/clean.css?v=107">
+  <script src="/script.js?v=35" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <link rel="stylesheet" href="/case.css?v=9">
 </head>
 
 <body>
-  <div class="wrap">
-    <header class="site-header">
-      <div class="brand">
-        <strong><a href="/">⌬ &nbsp;ϲ.ɱ.ɓʝöɾκ ⎯ studio</a></strong>
-      </div>
-      <nav>
-        <a class="nav-back" href="/work">←</a>
-        <a href="/work">Work</a>
-        <a href="/type">Type</a>
-        <a href="/about">About</a>
-        <a href="/stills">Stills</a>
-        <span class="nav-sep" aria-hidden="true">⎯</span>
-        <a href="/labs">[ Labs ]</a>
-      </nav>
-    </header>
+  <header class="site-header grid">
+    <a class="name" href="/">Carl Magnus Björk</a>
+    <nav id="site-menu">
+      <a href="/work" aria-current="page">Work</a>
+      <a href="/type">Type</a>
+      <a href="/about">About</a>
+      <a href="/stills">Stills</a>
+      <a class="nav-labs" href="/labs">Labs</a>
+    </nav>
+    <a class="labs" href="/labs">Labs</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"></button>
+  </header>
 
-    <main class="project">
-      <div class="x-head">
-        <h1 class="x-title"><span>Greenely</span></h1>
-          <p class="x-text">Greenely helps households understand and take control of their energy use. As Creative Director, I led the development of its new visual identity and set the creative direction across web, campaigns and product communication. I oversaw the rollout across Sweden and Finland, established brand guidelines and built AI-assisted workflows to support ongoing production.</p>
-        <div class="x-info">
-          <p class="x-details-label">Project Details</p>
-          <dl class="x-details"><div class="row"><dt>Role</dt><dd>Creative Director</dd></div><div class="row"><dt>Years</dt><dd>2025–present</dd></div><div class="row"><dt>Disciplines</dt><dd>Visual ID · Brand design · Creative direction · Copywriting · Motion</dd></div><div class="row"><dt>Website</dt><dd><a href="https://www.greenely.se" target="_blank" rel="noopener">www.greenely.se ↗</a></dd></div></dl>
-        </div>
-      </div>
-      <section class="media x-top">
+  <main class="case grid">
+    <h1 class="case-name">Greenely</h1>
+    <p class="case-text">Greenely helps households understand and take control of their energy use. As Creative Director, I led the development of its new visual identity and set the creative direction across web, campaigns and product communication. I oversaw the rollout across Sweden and Finland, established brand guidelines and built AI-assisted workflows to support ongoing production.</p>
+    <div class="case-info">
+      <div class="field"><h2>Role</h2><p>Creative Director</p></div>
+      <div class="field"><h2>Years</h2><p>2025–present</p></div>
+      <div class="field"><h2>Disciplines</h2><p>Visual ID, Brand design, Creative direction, Copywriting, Motion</p></div>
+      <div class="field"><h2>Website</h2><p><a href="https://www.greenely.se" target="_blank" rel="noopener">www.greenely.se ↗</a></p></div>
+    </div>
+    <section class="media">
         <div class="sound-wrap">
           <video data-play muted playsinline preload="metadata" data-sound poster="/img/greenely/greenely-film-brand-identity-poster.jpg?v=4" aria-label="Greenely brand identity film" width="1920" height="1080" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAJCAIAAAC0SDtlAAAACXBIWXMAAAAAAAAAAQCEeRdzAAAAY0lEQVR4nJWQSw6AIAwF7Y/739ONbqFQXzRxoSTWtyBN06EDtG/r8ic67dZacTKz6nNgAvTeRSQiAGQ3xJmsEhFBqZSS3TDGwCjEUMPtG4AMrkfRWksB+Bl3v7HUG8zs3b9yAF8XJx4Sace9AAAAAElFTkSuQmCC)" data-lqip>
             <source src="/img/greenely/greenely-film-brand-identity.mp4?v=3" type="video/mp4">
           </video>
         </div>
-      </section>
-      <section class="media">
         <picture><source srcset="/img/greenely/greenely-flatlay-01.avif" type="image/avif"><img class="full" src="/img/greenely/greenely-flatlay-01.jpg" alt="Greenely brand identity laid out: tote, posters, packaging and screens" loading="lazy" width="2400" height="1440" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAKCAIAAAAy3EnLAAAACXBIWXMAAAAZAAAAGAA7oO04AAAAkGVYSWZJSSoACAAAAAYAGgEFAAEAAABWAAAAGwEFAAEAAABeAAAAKAEDAAEAAAACAAAAaYcNAAEAAABmAAAAAAEEAAEAAAAQAAAAAQEEAAEAAAAKAAAAAAAAAJAAAAABAAAAkAAAAAEAAAADAAGgAwABAAAAAQAAAAKgAwABAAAAEAAAAAOgAwABAAAACgAAAJAAAADZst6DAAABlklEQVR4nHWQSUvDUBSFX+IzadLBmk5WK9pfUIREWursShRE1JV7/VfFpbopiC3aja4UKi1pq1Ap0lkpKOmUoUlqfDFr7+Jy3zvn4x4uFolEAAAYhqFuGAb4p4y/QjZovVVVhRBa2H9WSzUBl8tFeW2CIEyIejwe7/eEcDjsCy7WarVsNuvxeO7lstvtJlvKcDg0gWg0urK6JIqiKokOh6P03hB1PTCJhxZCyMFxXCn1qUvatGtq0O2ZQCwWg/jkXDBIkRraSwUDqVSqIkzk8/kI43nIXO7NLycSicPTs7enggkoimKnKVmWbSRDEOQsCfzUzEe5aeuDjvjF8zy74WO55Xa7jeO4CVQqldBabDQaXaSTBEHMer2Qhvs7u7lczhh0W9XG9tY6y7LFlxJfyEGAGYUiX3jOIJKL75EkmbxLI1i04z9+6uToePPguNFpDTWlDnpfdh0CA6tV65pmpu8IN2iprus0TV+fXzmdztfbR0mSRqrGMExXHrhlwow0Ho+RDw3oJtbtkQkJ8ne/CfrWjyWhPL9k78F+g7mFyQAAAABJRU5ErkJggg==);aspect-ratio:2400/1440" data-lqip></picture>
         <picture><source srcset="/img/greenely/greenely-magazine-01.avif" type="image/avif"><img class="full" src="/img/greenely/greenely-magazine-01.jpg" alt="Greenely magazine spread: Make electricity boring again" loading="lazy" width="2400" height="1602" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAALCAIAAAD5gJpuAAAACXBIWXMAAAETAAABCwBcYe5PAAAAkGVYSWZJSSoACAAAAAYAGgEFAAEAAABWAAAAGwEFAAEAAABeAAAAKAEDAAEAAAACAAAAaYcNAAEAAABmAAAAAAEEAAEAAAAQAAAAAQEEAAEAAAALAAAAAAAAAJYAAAABAAAAlgAAAAEAAAADAAGgAwABAAAAAQAAAAKgAwABAAAAEAAAAAOgAwABAAAACwAAAJAAAACXVgyNAAABbElEQVR4nEVR207CQBBl291e2FKCVGix+GaiCf//4DcYia/EqCEkkKZRLrZ06V48taDz0Mx2zjkzZ4asVqvOJYwxf3lVVVprz/OUUofDoSgKy7Js26YI4HTHnE4no7SUUggBtOu6dV1LVa/X6/e3D6DjOA6CgCIDQVl6v/sehX1jKKNEVEXAoc0cz18ul0/P8zRNgWaMNQS0JoRAez5/wQxhGC4Wr9DDGNObcRpfP35myegKGIApuQRoSZKUZYmRHMeBmO/7zOXx5LatwkBDgD+88YWeKqo8zwEFLcsy8Dnn6Cw1TJKzaaDb5QwGAx7RNJ1st3usDgk6QBhV7ne1VO0gzYoaAumgVooSIMhgpOFwCOm2Cj/YWKt7JrShFJYr8bf+DRBsm202G6yh9QDMmUCU7vOAhRRnAiGKIiFquN997fIs63F/Npu53d7/SMQQj3mNjEWCXtjlwfF4tCnjo/Fkent3/9CcFffV+geLOv2Aw53A1wAAAABJRU5ErkJggg==);aspect-ratio:2400/1602" data-lqip></picture>
         <picture><source srcset="/img/greenely/greenely-business-cards-01.avif" type="image/avif"><img class="half" src="/img/greenely/greenely-business-cards-01.jpg" alt="Greenely business cards" loading="lazy" width="2400" height="1570" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAKCAIAAAAy3EnLAAAACXBIWXMAAACWAAAAnQCSsic7AAAAkGVYSWZJSSoACAAAAAYAGgEFAAEAAABWAAAAGwEFAAEAAABeAAAAKAEDAAEAAAACAAAAaYcNAAEAAABmAAAAAAEEAAEAAAAQAAAAAQEEAAEAAAAKAAAAAAAAAF4BAAABAAAAXgEAAAEAAAADAAGgAwABAAAAAQAAAAKgAwABAAAAEAAAAAOgAwABAAAACgAAAJAAAABcO3BYAAABt0lEQVR4nCVQTWsTQRje2Z39mN3tbhokCUtTU5KWKAilFUQDniIE/SEeRP9CfoDgQSRSBCPBS8B/0JOUllrqoWJRUBqSg2IaBWuS/ZiZjU/S9/DM4X2fryEfDveEEOliZouJeSKlFDwGDn8Om83m5o21Wq1Wra57nkc1TcPCsiwgOMB36enJ55Nb/lqxWHz98vnq1WB7e7NcLmUyGUVRKNQNwzIMgxACeRAOv3z9y6JueirPPuXulgzX3ahUg2AFyyRJKC5gchlG0tk0Di8mY55KmzKiE32VqIwtL/uUqknEJRcUwuhgmiYIVKqe6b66+bDf7z/7sTuZjK1f4flo8PtOWaeKppqqqlLEkosBE2jbdn52Jbiev3fwsdvdPc+arut+z50x5mR8fS4ahiHkoygCU9fhQxhjID9+9OR+48GbnaeO46AufuWyITpwIZBKwRHIo9Ewlyv4vj+T8f7e+9JKPgiCpWyWUspFPHdAATzoDcLR0XG73Z6OLxqNRr1e73Q6t7dKlY11xzJ4NCXUmDvEcYxIvV6/1WoNet/gfq1S+Pdn8Lb9olhYsmyPS6JoGtX1VKpSiP8uoPB47/ijhgAAAABJRU5ErkJggg==)" data-lqip></picture>
@@ -78,14 +76,22 @@
         <picture><source srcset="/img/greenely/greenely-projection-01.avif" type="image/avif"><img class="full" src="/img/greenely/greenely-projection-01.jpg" alt="Greenely campaign projected on a building at night" loading="lazy" width="2400" height="1751" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAMCAIAAADkharWAAAACXBIWXMAAAcIAAAG1wB+YrW7AAAAkGVYSWZJSSoACAAAAAYAGgEFAAEAAABWAAAAGwEFAAEAAABeAAAAKAEDAAEAAAACAAAAaYcNAAEAAABmAAAAAAEEAAEAAAAQAAAAAQEEAAEAAAAMAAAAAAAAAEgAAAABAAAASAAAAAEAAAADAAGgAwABAAAAAQAAAAKgAwABAAAAEAAAAAOgAwABAAAADAAAAJAAAADwf03PAAABoUlEQVR4nD1RTW8TMRD1x9jrTbLZj7JVyIUKqVV/QP48HOAMHLiBEJecoqiFHkKzn7anz43EyhrNjue9efMsy7KUUrIUSqm6qZAHH0+nU4yxbVupBL7Hv6eu65Cgh9bFAlkU6JRaEaIyXFUVilprpSUzK62lUoIZRerGAFyUjOuFUQDgoh/OmOBWeWJNTIbBJlInhRDShESi12WRZRlaQ/TeT2+311Ixfh+eBmAoQLikpixA4ZVBvLt/B93lyhCRpVSpqnq/3//49QDJkIUK/RsnDApKWmvbtri52bxx1fF4/Pbl5263K5bLsigyKTZNPT0/QU6ShLVCmLFEbg0OC+/DeHu/vbp2Uc7GqaWjaZrIWQilZWaSc5QRaYy11iG+v7v13CczopjnuT8/A5CxFzFS9AG4QCLP8w8fv376/B0LXCznVx8B2DaL9XpTW3k4HGj0Hs5w5OCncUgnOSvE/5gedFV35z4MYmRL4zQImZi0UVM/IEkvBRtEKl4wv/88Is5z6PueqqvGGOPyHEqMwzAsoy70r2YwJM3DiB0Ka+HQC8hc0TooWnDiAAAAAElFTkSuQmCC);aspect-ratio:2400/1751" data-lqip></picture>
         <picture><source srcset="/img/greenely/greenely-packaging-01.avif" type="image/avif"><img class="half" src="/img/greenely/greenely-packaging-01.jpg" alt="Greenely product boxes" loading="lazy" width="2400" height="1320" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAJCAIAAAC0SDtlAAAACXBIWXMAAAAtAAAALAAfYVt0AAAAkGVYSWZJSSoACAAAAAYAGgEFAAEAAABWAAAAGwEFAAEAAABeAAAAKAEDAAEAAAACAAAAaYcNAAEAAABmAAAAAAEEAAEAAAAQAAAAAQEEAAEAAAAJAAAAAAAAACwBAAABAAAALAEAAAEAAAADAAGgAwABAAAAAQAAAAKgAwABAAAAEAAAAAOgAwABAAAACQAAAJAAAAAbBTTPAAABPklEQVR4nE2Rz0rDQBDG91+yph5yExR6EQ8tSA89eBUfwrsUH0HIPQQlFHwRzz5J8WaQHoqUJCrEtkm62fXbDYo/ksmwzDcz34ZmWWaMIdporY1DOzZV5XleU+/qum6aZg9ahUQwxqyA4CGoQ8TJer2Oomg8Ht/OZvIgIA5DqCZGcM67riPU1lFGkL+9Zmma5nleFMXLYjGfz6WUVkFtaytwarsPxRCllstlWZZCCKXUYDDwfZ9zxi0arxW4lah2JpgQk8kkjuP7hxTTkiQJgkDtW/KL9QB6D8QYePMOJfHZ2fXFcDgMw1A5IO6joJQ63xoJNcz35GrEHp+fVtU7H4Wo2DvatkXEEgIfnJpO/12o/OqOWXh5ej49mTYNbrXebbYAE9BTfBSl+QcER5/s7urG7vGtdu22/wlo2rf7AQVx+IHYHcIGAAAAAElFTkSuQmCC)" data-lqip></picture>
         <picture><source srcset="/img/greenely/greenely-beat-01.avif" type="image/avif"><img class="half contain" src="/img/greenely/greenely-beat-01.jpg" alt="Greenely Beat energy sensor" loading="lazy" width="2048" height="2048" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAACXBIWXMAAAABAAAAAQBPJcTWAAAAkGVYSWZJSSoACAAAAAYAGgEFAAEAAABWAAAAGwEFAAEAAABeAAAAKAEDAAEAAAACAAAAaYcNAAEAAABmAAAAAAEEAAEAAAAQAAAAAQEEAAEAAAAQAAAAAAAAAEgAAAABAAAASAAAAAEAAAADAAGgAwABAAAAAQAAAAKgAwABAAAAEAAAAAOgAwABAAAAEAAAAJAAAABA3n3bAAABIElEQVR4nJWSy1KDMBSGkxBKdYAOuFOhukV9/0exM7JnKEWSQAfkkngqttoSFv0Xmczk/07ODVOMrhK9zj4FHMd5DNYY46ZphBCcfXZdNwvcPwRRFPFS9H1PF+by9sbzvCRJqpJrAMuyXt5eOefDMEgpxxMRvH5++ti8t217CQRBwBgDH4QfjgKmqqowDOM4PgMkQgpjwzAg4/9uSg8G06RgIBc/QCTHXY3h5Y9OuRnkr/e/ANCCMc+/g/sJUErBHTrGi4JMi67rOssy3/flUQCMZ5qm+rbutln31TreCopRSHV91+z30InZOWAkBS9gXq7rmqaZ5zlSAzqXZjUgDdu2reUi223J5FUDEKxKwUqBpm49cGAIgVq1T7PbOgd8A1wGz4Tg6V3DAAAAAElFTkSuQmCC)" data-lqip></picture>
-      </section>
-      <nav class="x-pager" aria-label="Other cases"><a class="prev" href="/work/sonder-labs"><b>Sonder Labs</b></a><a class="next" href="/work/vanitas"><b>Vanitas</b></a></nav>
-    </main>
-    <footer>
-      <div>© <span id="y">2026</span> Carl Magnus Björk</div>
-      <marquee class="contact-marquee" scrollamount="3">Creative Director at Greenely <span class="tick" aria-hidden="true">✺</span> <a href="mailto:hello@cmbjork.com">hello@cmbjork.com</a> <span class="tick" aria-hidden="true">✴︎</span> <a href="https://www.linkedin.com/in/mgnsbjrk/">linkedin.com/mgnsbjrk</a> <span class="tick" aria-hidden="true">⚡︎</span> Stockholm, Sweden <span class="tick" aria-hidden="true">☯︎</span> Press T for text mode <span class="tick" aria-hidden="true">♥︎</span></marquee>
+    </section>
+    <nav class="case-pager" aria-label="Other cases">
+      <a class="prev" href="/work/sonder-labs">Sonder Labs</a>
+      <a class="next" href="/work/vanitas">Vanitas</a>
+    </nav>
+  </main>
+
+  <div class="info grid">
+    <footer class="site-footer">
+      <div class="footer-track">
+        <span>© 2026 Carl Magnus Björk</span>
+        <a href="mailto:hello@cmbjork.com">hello@cmbjork.com</a>
+        <a href="https://www.linkedin.com/in/mgnsbjrk/">LinkedIn</a>
+        <span>Stockholm <time id="stockholm-time" datetime=""></time></span>
+      </div>
     </footer>
   </div>
-
 </body>
 </html>

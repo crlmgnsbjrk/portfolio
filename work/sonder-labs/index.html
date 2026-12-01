@@ -18,46 +18,44 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=101">
-  <script src="/script.js?v=30" defer></script>
+  <!-- shortcut: font test via Google Fonts; self-host in /fonts if we keep them -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz@0,6..72;1,6..72&display=swap">
+  <link rel="stylesheet" href="/clean.css?v=107">
+  <script src="/script.js?v=35" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <link rel="stylesheet" href="/case.css?v=9">
 </head>
 
 <body>
-  <div class="wrap">
-    <header class="site-header">
-      <div class="brand">
-        <strong><a href="/">⌬ &nbsp;ϲ.ɱ.ɓʝöɾκ ⎯ studio</a></strong>
-      </div>
-      <nav>
-        <a class="nav-back" href="/work">←</a>
-        <a href="/work">Work</a>
-        <a href="/type">Type</a>
-        <a href="/about">About</a>
-        <a href="/stills">Stills</a>
-        <span class="nav-sep" aria-hidden="true">⎯</span>
-        <a href="/labs" class="active">[ Labs ]</a>
-      </nav>
-    </header>
+  <header class="site-header grid">
+    <a class="name" href="/">Carl Magnus Björk</a>
+    <nav id="site-menu">
+      <a href="/work" aria-current="page">Work</a>
+      <a href="/type">Type</a>
+      <a href="/about">About</a>
+      <a href="/stills">Stills</a>
+      <a class="nav-labs" href="/labs">Labs</a>
+    </nav>
+    <a class="labs" href="/labs">Labs</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"></button>
+  </header>
 
-    <main class="project">
-      <div class="x-head">
-        <h1 class="x-title"><span>Sonder Labs</span></h1>
-          <p class="x-text">Sonder Labs is developing a new generation of energy storage technology. As freelance Senior Brand Designer, I created its visual identity ahead of launch, establishing a distinct expression for an emerging company. The work brought together art direction, a flexible design system and a practical brand toolkit to support future communication.</p>
-        <div class="x-info">
-          <p class="x-details-label">Project Details</p>
-          <dl class="x-details"><div class="row"><dt>Role</dt><dd>Senior Brand Designer (freelance)</dd></div><div class="row"><dt>Years</dt><dd>2026</dd></div><div class="row"><dt>Disciplines</dt><dd>Visual ID · Brand design · Creative direction · Art direction</dd></div><div class="row"><dt>Website</dt><dd>Launching soon</dd></div></dl>
-        </div>
-      </div>
-      <section class="media x-top">
+  <main class="case grid">
+    <h1 class="case-name">Sonder Labs</h1>
+    <p class="case-text">Sonder Labs is developing a new generation of energy storage technology. As freelance Senior Brand Designer, I created its visual identity ahead of launch, establishing a distinct expression for an emerging company. The work brought together art direction, a flexible design system and a practical brand toolkit to support future communication.</p>
+    <div class="case-info">
+      <div class="field"><h2>Role</h2><p>Senior Brand Designer (freelance)</p></div>
+      <div class="field"><h2>Years</h2><p>2026</p></div>
+      <div class="field"><h2>Disciplines</h2><p>Visual ID, Brand design, Creative direction, Art direction</p></div>
+      <div class="field"><h2>Website</h2><p>Launching soon</p></div>
+    </div>
+    <section class="media">
         <div class="sound-wrap">
           <video data-play muted playsinline preload="metadata" data-sound poster="/img/sonder-labs/sonder-labs-type-system-poster.jpg?v=6" aria-label="Sonder Labs type system: Sonder Display and Sonder Text" width="1920" height="1080" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAJCAIAAAC0SDtlAAAACXBIWXMAAAAAAAAAAQCEeRdzAAAAuUlEQVR4nH1QQQ6DMAyrm7ZAt2kn/v/EHVgrqpRm4QIMpuVgKZLtOEZ6v1JKAGKMikRk/o4T8n64ObtydZ9SVqy1EnkRIYJzrvNhF3iID27bIa025VEIgZll4W7oAdkFx3M559YaFx7H0ZhmzTLPojm/Ih0XfWOapuEWmxFehJs5sc+CNRLgyVojHQGLKdenrz1srlf7VcACfS44NYSWoykKV6tdAHkugFXsQ/e7JfLa4H7z+bhfL3wApZxLmr97y74AAAAASUVORK5CYII=)" data-lqip>
             <source src="/img/sonder-labs/sonder-labs-type-system.mp4?v=4" type="video/mp4">
           </video>
         </div>
-      </section>
-      <section class="media">
         <picture><source srcset="/img/sonder-labs/sonder-labs-colors-01.avif" type="image/avif"><img class="full" src="/img/sonder-labs/sonder-labs-colors-01.png" alt="Sonder Labs colour palette" loading="lazy" width="2400" height="1237" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAICAYAAADwdn+XAAAACXBIWXMAAASwAAAE1QCIoYjSAAAAkGVYSWZJSSoACAAAAAYAGgEFAAEAAABWAAAAGwEFAAEAAABeAAAAKAEDAAEAAAACAAAAaYcNAAEAAABmAAAAAAEEAAEAAAAQAAAAAQEEAAEAAAAIAAAAAAAAACABAAABAAAAIAEAAAEAAAADAAGgAwABAAAAAQAAAAKgAwABAAAAEAAAAAOgAwABAAAACAAAAJAAAADSeWARAAAABGNJQ1ABBAABk7gAvQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAABGdBTUEAALGPC/xhBQAAAPxJREFUeJx9kT1uwzAMhZ9k2Z48ZclYdCsQoIMz9AgBsuYCOUCAHiBL9gIdO+YEPUUvUeQMyRB0sWWLCqnY8R/QZwiCSOnxI63+rhcfxzFEzjnMl2sUpYVSgIki5Nsv2NqHvObY4e0MrTUizhERTJqmaCUJ5wjee16ApRp9EcckJ4/b+wYj0ewJrqrBxWBMhJ99rtuc4u/59EtiIEuITVEUEAolzI0CAe+WjcKhcxgQyG4WrzmstcFAAh+fRzhqeuamd5vvAWGWZUxmOoKyLB9VZShhergbEHmMNSEYX1gtX0IFGVBVVXhnw34XE4IkSUILXQUKj0Xt7/2P4AZGwm8TKg0aBgAAAABJRU5ErkJggg==);aspect-ratio:2400/1237" data-lqip></picture>
         <picture><source srcset="/img/sonder-labs/sonder-labs-materials-01.avif" type="image/avif"><img class="full" src="/img/sonder-labs/sonder-labs-materials-01.jpg" alt="Sonder Labs material palette in glass and acrylic" loading="lazy" width="2304" height="2152" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAPCAIAAABiEdh4AAAACXBIWXMAAAEOAAABDQC1c1iMAAAAXGVYSWZJSSoACAAAAAMAaYcNAAEAAAAyAAAAAAEEAAEAAAAQAAAAAQEEAAEAAAAPAAAAAAAAAAMAAaADAAEAAAABAAAAAqADAAEAAAAQAAAAA6ADAAEAAAAPAAAAXAAAALO75xEAAAHuSURBVHicZVLPaxNBFJ7fO7Obce12m6ZZSxRLS/GSehARBY+Cd/Hkwf/G/0P8DwRB6EkMERE8iChWBLGJFLI2htRkd2d8s5NE1O8wu7z5vjfvve/h170e55wyzhijf4MQgmsgRIwxVWXn8znjIgDBP2yyxEpQwxAiGK8BJNBA7H/2UoOtdVfMp2dMrNiUYs+G0y7YDu5DEAgCXw/5A2StxcQlrZPQlQbizMOQ6GW//+hxD+ixHbbb7Qd3rw4GA6xTgLG2A2inoFmUdPju85Onz9++egGC4OfHJEkaxbc8z/cObmIsLSqazZarEF4QjA6Hg9H3YzOblggzQjGiSkan8kL/y1eenW7vR+voRPOymJ8JIRjUNx6PzeSks9G4f+f2aDTKj0kYhpt7187eHCHIr1RLhTqwxFQUWTbOfxS/ZtjY1kYzy3RRZIfPPumGCiO5lsQXs82smaSs5ARb5wdmUJRO0vXJrDA2ic9D7qz1sNvtfiCXL70/2tnfTbe2tGUyDLk6Z6BppRQ0HUWKXNmllENnUsrpdLo2qw52tjtJqMoJlYJy4SfLgoBLKbSOnDUYV1VVVFbH8Q1e3bp3nbCl0xjDOsEPg0ktjKzdcVMW3iYglKisF4QSf+sEsIO13kesT+OXxz2IkeMa5L2G8zeL3aRTO09tvQAAAABJRU5ErkJggg==);aspect-ratio:2304/2152" data-lqip></picture>
         <div class="sound-wrap full">
@@ -76,14 +74,22 @@
         <picture><source srcset="/img/sonder-labs/sonder-labs-jacket-01.avif" type="image/avif"><img class="half" src="/img/sonder-labs/sonder-labs-jacket-01.jpg" alt="Sonder Labs work jacket" loading="lazy" width="2400" height="1339" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAJCAIAAAC0SDtlAAAACXBIWXMAAAVGAAAFOwAsIs03AAAAXGVYSWZJSSoACAAAAAMAaYcNAAEAAAAyAAAAAAEEAAEAAAAQAAAAAQEEAAEAAAAJAAAAAAAAAAMAAaADAAEAAAABAAAAAqADAAEAAAAQAAAAA6ADAAEAAAAJAAAAXAAAANuQtjIAAAEwSURBVHicTVE9T8MwFPSLE4eoK+oUtapa0zIwRQKJXxJUBiZg4J/kjwASHfjYmMrarSKqWKJMqILMTQmxOccQcbIs6/ndu/OZbh+ehRCdTscHdjwD7gKCOwARMca01nVdl1hl6aKKa865vQaqqprNZsdHh1JKW9ENOGNmUttngXmXF1dZll3f3CVJcrA/ahTAAY85jFxQW2mgKIo0TXu9Hjl8Pn8BAQ2KSBGzOq5Syp7QjRnFxyf4m83G8/3FYqHPz4wCY6qBIfx3b0WkHOZ57n8Fr8vlavU2mUxAaT2D4OHZbXcYhghtu91i73Z3758eR+M9Upp+fWh3vX4PgkA0QLCIIYqiOI7HcjgYDIRAKsQc82gE9M0dt9/v2/Ewxprgpqcn+IxAmB9B0Xj+00ftB+5tgZJ7YIwBAAAAAElFTkSuQmCC)" data-lqip></picture>
         <picture><source srcset="/img/sonder-labs/sonder-labs-mugs-01.avif" type="image/avif"><img class="half" src="/img/sonder-labs/sonder-labs-mugs-01.jpg" alt="Sonder Labs mugs in the office kitchen" loading="lazy" width="2400" height="1349" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAJCAIAAAC0SDtlAAAACXBIWXMAAAVGAAAFRQCdnplPAAAAXGVYSWZJSSoACAAAAAMAaYcNAAEAAAAyAAAAAAEEAAEAAAAQAAAAAQEEAAEAAAAJAAAAAAAAAAMAAaADAAEAAAABAAAAAqADAAEAAAAQAAAAA6ADAAEAAAAJAAAAXAAAANuQtjIAAAG9SURBVHicHZDdbtJgAIZp9/F9UOgaaKkUHMKasjkQcOKiMSZ6QEw4Mx54wA144qE34i14AxoTky1bJP7EjBNNaJBkCSYQwLWzLUL/aMtn4wW8z/u8L/HyxfNYLGaZKwhhjCvatj0O+Hq9nrshjUajd69fNZvNe9UqwzAoihVFAQ9qlTCQiMcRQmMb9Xq9/E6O5zIpjuXMlR2B6mp9ofxFC1fiKJKE4Nd4CgCYzpV2uw3B1kLXzuW3X7rHxZ0CQRAHkhglI+en7wVB4O7WSJIEbrDxsJ/JpPv9H1SSfnRUcfpzTdN2OabVajHBlWEYp2fR4XC4duzQAszUy2QySUNE0zSKQgJHnj48HAwGH0/ezH92pWLBNM0NSCwtVzeuQnng+77jONQWCIIgnWYxxp+6H2az2bMnj0ul0uXSlmWZZVClvJvn+bAN+MHGdtzc3kE2m/367fNkMlnpaqfTucZf/w9y4yQhsKn7d26b1mLtWiC1zTQajYKQ9zyvcusQwIS5FL7LF2LBDE/8rZthbFtVRVHEG4JNZ8C+VI5D5LkORVE3xVJtv4xxxLKsqWpI1aM/uhbuoSB2HMsNkUHwD7vs0HmFQw11AAAAAElFTkSuQmCC)" data-lqip></picture>
         <picture><source srcset="/img/sonder-labs/sonder-labs-photo-office.avif" type="image/avif"><img class="full" src="/img/sonder-labs/sonder-labs-photo-office.jpg" alt="Sonder Labs team at work in the office" loading="lazy" width="2400" height="1339" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAJCAIAAAC0SDtlAAAACXBIWXMAAAVGAAAFOwAsIs03AAAAXGVYSWZJSSoACAAAAAMAaYcNAAEAAAAyAAAAAAEEAAEAAAAQAAAAAQEEAAEAAAAJAAAAAAAAAAMAAaADAAEAAAABAAAAAqADAAEAAAAQAAAAA6ADAAEAAAAJAAAAXAAAANuQtjIAAAGWSURBVHicNY9di9NAGIUzH2lmJkld1naz1DSVZZHiVnop3gaxIKg/wp+osrfdG5EWwYvF9YN6kbRNu21sk3S2zTSdOAqeixcOnIfzHvD61UvO+bOnXcMwKrpB/ktZSinSK0oHCYIgcBynVqvhUTgWQvjMdF03TVPGGKkY6lJqKoaLfTCJPO+hQVnDbf0FTEqgVkIIEULyUECgXV1e+r5vMxrfRvfqDWqQi053w3e6rqsMrp04URQRWrXs44xvb36Mrj7fANt5e3Z2PfpVbz2qHktVJaWE/4RzUUCkE8uyjo4svgvCT8u74uOXr2ku+v3+i3DZ6/UwxioKNIiRjmezmfIK0Q2mAbhO0oPIN8l6OZmeN73dTkyns+FwuFgsmp5bwhJnWaYmbvnm5/dv2WpVNemb52qCDwgbDAZe6xSVxTi6dRrNZJ3aVhUDufcenP6ej3PTLPay++RCtWd3MZG8025S01ZbcQWV+61AMAwn+H79pJBlXmj6AaziOAxDy6TtdpsR+uHd+/PHHcUnSTyfzzVNU4/9AcAusP8ouxyuAAAAAElFTkSuQmCC);aspect-ratio:2400/1339" data-lqip></picture>
-      </section>
-      <nav class="x-pager" aria-label="Other cases"><a class="prev" href="/work/northvolt"><b>Northvolt</b></a><a class="next" href="/work/greenely"><b>Greenely</b></a></nav>
-    </main>
-    <footer>
-      <div>© <span id="y">2026</span> Carl Magnus Björk</div>
-      <marquee class="contact-marquee" scrollamount="3">Creative Director at Greenely <span class="tick" aria-hidden="true">✺</span> <a href="mailto:hello@cmbjork.com">hello@cmbjork.com</a> <span class="tick" aria-hidden="true">✴︎</span> <a href="https://www.linkedin.com/in/mgnsbjrk/">linkedin.com/mgnsbjrk</a> <span class="tick" aria-hidden="true">⚡︎</span> Stockholm, Sweden <span class="tick" aria-hidden="true">☯︎</span> Press T for text mode <span class="tick" aria-hidden="true">♥︎</span></marquee>
+    </section>
+    <nav class="case-pager" aria-label="Other cases">
+      <a class="prev" href="/work/northvolt">Northvolt</a>
+      <a class="next" href="/work/greenely">Greenely</a>
+    </nav>
+  </main>
+
+  <div class="info grid">
+    <footer class="site-footer">
+      <div class="footer-track">
+        <span>© 2026 Carl Magnus Björk</span>
+        <a href="mailto:hello@cmbjork.com">hello@cmbjork.com</a>
+        <a href="https://www.linkedin.com/in/mgnsbjrk/">LinkedIn</a>
+        <span>Stockholm <time id="stockholm-time" datetime=""></time></span>
+      </div>
     </footer>
   </div>
-
 </body>
 </html>
