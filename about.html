@@ -18,94 +18,78 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=101">
-  <script src="/script.js?v=30" defer></script>
+  <!-- shortcut: font test via Google Fonts; self-host in /fonts if we keep them -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz@0,6..72;1,6..72&display=swap">
+  <link rel="stylesheet" href="/clean.css?v=55">
+  <script src="/script.js?v=33" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 
 <body>
-  <div class="wrap">
-    <header class="site-header">
-      <div class="brand">
-        <strong><a href="/">⌬ &nbsp;ϲ.ɱ.ɓʝöɾκ ⎯ studio</a></strong>
-      </div>
-      <nav>
-        <a href="/work">Work</a>
-        <a href="/type">Type</a>
-        <a href="/about" class="active">About</a>
-        <a href="/contact">Contact</a>
-        <span class="nav-sep" aria-hidden="true">⎯</span>
-        <a href="/labs">[ Labs ]</a>
-      </nav>
-    </header>
+  <header class="site-header grid">
+    <a class="name" href="/">Carl Magnus Björk</a>
+    <nav id="site-menu">
+      <a href="/work">Work</a>
+      <a href="/type">Type</a>
+      <a href="/about" aria-current="page">About</a>
+      <a href="/contact">Contact</a>
+      <a class="nav-labs" href="/labs">Labs</a>
+    </nav>
+    <a class="labs" href="/labs">Labs</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"></button>
+  </header>
 
-    <main>
-      <h1 class="hero"><a class="portrait-link" href="/img/about/about-portrait-01.jpg" data-portrait="/img/about/about-portrait-01.jpg" aria-label="Carl Magnus Björk, show portrait">Carl Magnus Björk</a>, Creative Director and designer in Stockholm.</h1>
-      <picture><source srcset="/img/about/about-portrait-01.avif" type="image/avif"><img class="portrait-inline" src="/img/about/about-portrait-01.jpg" alt="Carl Magnus Björk behind frosted glass, one hand against it" loading="lazy" width="2400" height="1610" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAALCAIAAAD5gJpuAAAACXBIWXMAAAClAAAAoQBjryvHAAAAXGVYSWZJSSoACAAAAAMAaYcNAAEAAAAyAAAAAAEEAAEAAAAQAAAAAQEEAAEAAAALAAAAAAAAAAMAAaADAAEAAAABAAAAAqADAAEAAAAQAAAAA6ADAAEAAAALAAAAXAAAAEqmhOwAAAGMSURBVHicTVFNS8NAEN1NN0mtktIq9BARFATx4EEEL/6FHqU/w4MX6z/pRbR3wasfKHixeBfUtBJo0NoiTVvMptndxJlEi++wsLPvvXmzQz8/+rqu51IQQhKAElLKhMSUUi1FQinWZQx1ppSCErwBW9MIlM5OT1zXPT6qG4ZBM2oco4/Ck6VXBAoIUUIs5RQ3UGmaZmaU/AFojAAVDDBG4nVeyuVyqVQKwxByzrx/TbGHZJk9I2Q8Gj217m3bbnc9y7KgA0aNsQMQVAaYAR4IpqE53Wj3+ueX1+8BLRaLY8Wq1ep83vwvSIcWMoFpqGw7zsVtazAYSE2f+xqqq5ut7Z2NleU0jwS2EAKzcP4NH/r8+tJoNHr9Aeec0lBNebdLPc9bqyxmA4AgygThlMN8MdEKC1attt9sNqGzEGrsD923zu7mOkYiCYQBAUYKgiCfz6/alfrhwd3DI/5jrBJCIIDjOAHfw8XhElQYySiK2GjiC1UwNVyI7/uznRRMJqdBGEwYY0LhjnkkQPAD9O5Rz9f6CHsAAAAASUVORK5CYII=)" data-lqip></picture>
-      <div class="about-intro">
-        <p>I’m a Creative Director and brand designer with 15+ years of experience, currently at Greenely. Previously, I spent five years at Northvolt as a Senior Brand Designer.</p>
-        <p>I build visual identities and brand systems, combining strategic thinking with hands-on design. My work spans creative direction, design and production, using AI, automation and creative systems to build and scale brands.</p>
-      </div>
-      <div class="about-grid">
-        <div class="about-cols">
-          <section class="about-col about-experience">
-            <h3>Experience</h3>
-            <ul class="experience">
-              <li><span class="exp-name">Greenely</span><span class="exp-role">Creative Director · 2025–Present</span><span class="exp-text">Led the development of Greenely’s new visual identity and continue to shape its design expression. Set the creative direction and work hands-on across campaigns, web, product communication and customer touchpoints.</span></li>
-              <li><span class="exp-name">Northvolt</span><span class="exp-role">Senior Brand Designer · 2020–2025</span><span class="exp-text">Developed and scaled Northvolt’s visual identity during a period of rapid international growth. Created design systems, concepts and brand applications across web, digital products, film, campaigns, print and presentations.</span></li>
-              <li><span class="exp-name">Vanitas Studio</span><span class="exp-role">Co-founder and Design Partner · 2020</span><span class="exp-text">Co-founded and shaped a high-end interiors brand creating bespoke products in natural stone. Designed the visual identity and led the art direction, digital experience, product presentation and communication.</span></li>
-              <li><span class="exp-name">From Stockholm With Love</span><span class="exp-role">Design Director and Co-founder · 2008–2020</span><span class="exp-text">Co-founded an award-winning design and production company specialising in product-focused brands. Led concept development, design and creative production for clients across retail, lifestyle and technology.</span></li>
-            </ul>
-          </section>
-          <section class="about-col about-awards">
-            <h3>Selected awards</h3>
-            <ul class="awards">
-            <li><span class="award-name">Samsung Shakedown, Samsung</span><span class="award-credits">Concept and production From Stockholm With Love</span><span class="award-list">1x Cannes Lions Gold, 1x Cresta Grand Prix, 1x Guldägget Gold</span></li>
-            <li><span class="award-name">Stefan The Swopper, Posten</span><span class="award-credits">Agency Åkestam Holst · Production From Stockholm With Love</span><span class="award-list">1x Cannes Lions Gold, 2x LIA Gold, 1x New York Festivals Gold, 1x Guldägget Gold</span></li>
-            <li><span class="award-name">The Human Jukebox, Pause Ljud &amp; Bild</span><span class="award-credits">Agency Åkestam Holst · Production From Stockholm With Love</span><span class="award-list">2x New York Festivals Gold, 1x LIA Gold</span></li>
-            <li><span class="award-name">The Heist, Pause Ljud &amp; Bild</span><span class="award-credits">Agency Åkestam Holst · Production From Stockholm With Love</span><span class="award-list">1x Lovie Awards Grand Prix, 1x Epica Gold</span></li>
-            <li><span class="award-name">Sweden’s Safest Hands, Posten</span><span class="award-credits">Agency Åkestam Holst · Production From Stockholm With Love</span><span class="award-list">3x Lovie Awards Gold</span></li>
-            <li><span class="award-name">Sound of Green, Posten</span><span class="award-credits">Agency Åkestam Holst · Production From Stockholm With Love</span><span class="award-list">1x One Show Gold</span></li>
-            <li><span class="award-name">Sleepless@Playground, Playground</span><span class="award-credits">Agency Åkestam Holst · Production From Stockholm With Love</span><span class="award-list">1x LIA Gold</span></li>
-            <li><span class="award-name">The Big Price Reduction, ICA</span><span class="award-credits">Agency King · Production From Stockholm With Love</span><span class="award-list">1x Epica Gold</span></li>
-            <li><span class="award-name">Integrated campaign, Riksgälden</span><span class="award-credits">Agency Storåkers McCann · Production From Stockholm With Love</span><span class="award-list">1x Guldägget Gold</span></li>
-            </ul>
-          </section>
-          <section class="about-col">
-            <h3>Worked with</h3>
-            <p class="about-list">Absolut Company
-Arla
-H&amp;M
-ICA
-IKEA
-Nike
-Northvolt
-Samsung
-Swedish Armed Forces
-VW</p>
-          </section>
-          <section class="about-col">
-            <h3>Capabilities</h3>
-            <p class="about-list">Creative Direction
-Brand Strategy
-Brand Identity &amp; Systems
-Graphic Design
-Art Direction
-Typography &amp; Type Design
-AI &amp; Creative Automation
-Campaigns &amp; Communication
-Motion &amp; Storytelling
-Digital &amp; Physical Experiences</p>
-          </section>
-        </div>
-      </div>
+  <main class="grid">
+    <h1 class="intro">Carl Magnus Björk, Creative Director and designer in Stockholm.</h1>
+    <figure class="stage portrait">
+      <picture><source srcset="/img/about/about-portrait-01.avif" type="image/avif"><img src="/img/about/about-portrait-01.jpg" alt="Carl Magnus Björk behind frosted glass, one hand against it" width="2400" height="1610"></picture>
+    </figure>
+  </main>
 
-      <footer>
-        <div>© <span id="y">2026</span> Carl Magnus Björk</div>
-        <marquee class="contact-marquee" scrollamount="3">Creative Director at Greenely <span class="tick" aria-hidden="true">✺</span> <a href="mailto:hello@cmbjork.com">hello@cmbjork.com</a> <span class="tick" aria-hidden="true">✴︎</span> <a href="https://www.linkedin.com/in/mgnsbjrk/">linkedin.com/mgnsbjrk</a> <span class="tick" aria-hidden="true">⚡︎</span> Stockholm, Sweden <span class="tick" aria-hidden="true">☯︎</span> Press T for text mode <span class="tick" aria-hidden="true">♥︎</span></marquee>
-      </footer>
-    </main>
+  <div class="about-text grid">
+    <p>I’m a Creative Director and brand designer with 15+ years of experience, currently at Greenely. Previously, I spent five years at Northvolt as a Senior Brand Designer.</p>
+    <p>I build visual identities and brand systems, combining strategic thinking with hands-on design. My work spans creative direction, design and production, using AI, automation and creative systems to build and scale brands.</p>
   </div>
 
+  <div class="info about-info grid">
+    <section class="field">
+      <h2>Experience</h2>
+      <p><span class="exp-head"><strong>Greenely</strong>, Creative Director, 2025–Present</span>Led the development of Greenely’s new visual identity and continue to shape its design expression. Set the creative direction and work hands-on across campaigns, web, product communication and customer touchpoints.</p>
+      <p><span class="exp-head"><strong>Northvolt</strong>, Senior Brand Designer, 2020–2025</span>Developed and scaled Northvolt’s visual identity during a period of rapid international growth. Created design systems, concepts and brand applications across web, digital products, film, campaigns, print and presentations.</p>
+      <p><span class="exp-head"><strong>Vanitas Studio</strong>, Co-founder and Design Partner, 2020</span>Co-founded and shaped a high-end interiors brand creating bespoke products in natural stone. Designed the visual identity and led the art direction, digital experience, product presentation and communication.</p>
+      <p><span class="exp-head"><strong>From Stockholm With Love</strong>, Design Director and Co-founder, 2008–2020</span>Co-founded an award-winning design and production company specialising in product-focused brands. Led concept development, design and creative production for clients across retail, lifestyle and technology.</p>
+    </section>
+    <section class="field">
+      <h2>Selected awards</h2>
+      <p><span class="exp-head"><strong>Samsung Shakedown</strong>, Samsung</span>Concept and production From Stockholm With Love<br>1× Cannes Lions Gold, 1× Cresta Grand Prix, 1× Guldägget Gold</p>
+      <p><span class="exp-head"><strong>Stefan The Swopper</strong>, Posten</span>Agency Åkestam Holst, production From Stockholm With Love<br>1× Cannes Lions Gold, 2× LIA Gold, 1× New York Festivals Gold, 1× Guldägget Gold</p>
+      <p><span class="exp-head"><strong>The Human Jukebox</strong>, Pause Ljud &amp; Bild</span>Agency Åkestam Holst, production From Stockholm With Love<br>2× New York Festivals Gold, 1× LIA Gold</p>
+      <p><span class="exp-head"><strong>The Heist</strong>, Pause Ljud &amp; Bild</span>Agency Åkestam Holst, production From Stockholm With Love<br>1× Lovie Awards Grand Prix, 1× Epica Gold</p>
+      <p><span class="exp-head"><strong>Sweden’s Safest Hands</strong>, Posten</span>Agency Åkestam Holst, production From Stockholm With Love<br>3× Lovie Awards Gold</p>
+      <p><span class="exp-head"><strong>Sound of Green</strong>, Posten</span>Agency Åkestam Holst, production From Stockholm With Love<br>1× One Show Gold</p>
+      <p><span class="exp-head"><strong>Sleepless@Playground</strong>, Playground</span>Agency Åkestam Holst, production From Stockholm With Love<br>1× LIA Gold</p>
+      <p><span class="exp-head"><strong>The Big Price Reduction</strong>, ICA</span>Agency King, production From Stockholm With Love<br>1× Epica Gold</p>
+      <p><span class="exp-head"><strong>Integrated campaign</strong>, Riksgälden</span>Agency Storåkers McCann, production From Stockholm With Love<br>1× Guldägget Gold</p>
+    </section>
+    <section class="field">
+      <h2>Worked with</h2>
+      <p>Absolut Company<br>Arla<br>H&amp;M<br>ICA<br>IKEA<br>Nike<br>Northvolt<br>Samsung<br>Swedish Armed Forces<br>VW</p>
+    </section>
+    <section class="field">
+      <h2>Capabilities</h2>
+      <p>Creative Direction<br>Brand Strategy<br>Brand Identity &amp; Systems<br>Graphic Design<br>Art Direction<br>Typography &amp; Type Design<br>AI &amp; Creative Automation<br>Campaigns &amp; Communication<br>Motion &amp; Storytelling<br>Digital &amp; Physical Experiences</p>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-track">
+        <span>© 2026 Carl Magnus Björk</span>
+        <a href="mailto:hello@cmbjork.com">hello@cmbjork.com</a>
+        <a href="https://www.linkedin.com/in/mgnsbjrk/">LinkedIn</a>
+        <span>Stockholm <time id="stockholm-time" datetime=""></time></span>
+      </div>
+    </footer>
+  </div>
 </body>
 </html>
