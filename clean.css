@@ -45,7 +45,7 @@ main.grid{ padding-bottom: var(--edge); }
 
 /* Header: name at the left edge, nav from the middle (column 7), Labs at the right edge */
 .site-header{ position: sticky; top: 0; z-index: 10; padding-top: var(--edge); padding-bottom: 16px; background: var(--bg); align-items: baseline; font-size: 14px; }
-.site-header .name{ grid-column: 1 / 7; font-family: "Newsreader", Georgia, serif; font-size: 15px; }  /* about as big as the 14px nav: the serif runs small */
+.site-header .name{ grid-column: 1 / 7; font-family: "Newsreader", Georgia, serif; font-size: 16px; }  /* same as the serif labels */
 .site-header nav{ grid-column: 7 / 12; display: flex; gap: 16px; }
 .site-header .labs{ grid-column: 12 / 13; justify-self: end; }
 .nav-labs, .menu-toggle{ display: none; }  /* phone only */
