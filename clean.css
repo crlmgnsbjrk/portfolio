@@ -269,7 +269,7 @@ main:has(.portrait){ padding-top: clamp(64px, 9vw, 128px); padding-bottom: clamp
 .tile picture{ display: block; }
 .tile img{ display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: rgba(0,0,0,.06); }
 .tile-cap{ display: flex; justify-content: space-between; gap: 16px; margin-top: 8px; font-size: 13px; line-height: 1.35; white-space: nowrap; }  /* name left, years right: the role is on the case page */
-.tile:hover .tile-cap{ color: var(--link-color); }
+a.tile:hover .tile-cap{ color: var(--link-color); }  /* a coming-soon tile is no link */
 .tile-s1{ grid-column: 1 / 4; grid-row: 2; }
 .tile-s2{ grid-column: 4 / 7; grid-row: 2; }
 .tile-s3{ grid-column: 1 / 4; grid-row: 3; }
