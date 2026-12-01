@@ -410,7 +410,7 @@ a.tile:hover .tile-cap{ color: var(--link-color); }  /* a coming-soon tile is no
 :root[data-theme="dark"]{ --bg: #0b0b0d;  /* the black of the Quarks film */ --text: rgba(242, 241, 236, .92); }
 :root[data-theme="dark"] .type-face{ --muted: var(--text); --line: rgba(242, 241, 236, .16); --card: rgba(242, 241, 236, .05); }
 :root[data-theme="dark"] .info{ --line: rgba(242, 241, 236, .16); }
-.type-face .license-mail{ font-family: var(--face), "Inter", system-ui, sans-serif; color: var(--text); }  /* the download link in the typeface itself, text colour (the blue is too dark on black) */
+.type-face .license-mail{ font-family: var(--face), "Inter", system-ui, sans-serif; color: var(--text); text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: 1px; }  /* the download link in the typeface itself, text colour (the blue is too dark on black) */
 .type-face .license-mail:hover{ color: var(--link-color); }
 
 /* Labs: one lab per row, its live animation on the left half, name, text and a ruled list on the right */
