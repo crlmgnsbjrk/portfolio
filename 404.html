@@ -5,88 +5,58 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="format-detection" content="telephone=no">
   <title>Page not found | Carl Magnus Björk</title>
-  <meta name="description" content="The page you are after has wandered off. Visual identities and creative direction by Carl Magnus Björk, Creative Director.">
-  <link rel="canonical" href="https://www.cmbjork.com/404">
+  <meta name="robots" content="noindex">
   <meta property="og:site_name" content="Carl Magnus Björk">
   <meta property="og:title" content="Page not found | Carl Magnus Björk">
-  <meta property="og:description" content="The page you are after has wandered off. Visual identities and creative direction by Carl Magnus Björk, Creative Director.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://www.cmbjork.com/404">
   <meta property="og:image" content="https://www.cmbjork.com/img/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=101">
-  <link rel="stylesheet" href="/type.css?v=928c7c6f">
-  <script src="/script.js?v=30" defer></script>
+  <!-- shortcut: font test via Google Fonts; self-host in /fonts if we keep them -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz@0,6..72;1,6..72&display=swap">
+  <link rel="stylesheet" href="/clean.css?v=105">
+  <script src="/script.js?v=35" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 
-<body class="nf-page">
-  <div class="wrap">
-    <header class="site-header">
-      <div class="brand">
-        <strong><a href="/">⌬ &nbsp;ϲ.ɱ.ɓʝöɾκ ⎯ studio</a></strong>
-      </div>
-      <nav>
-        <a href="/work">Work</a>
-        <a href="/type">Type</a>
-        <a href="/about">About</a>
-        <a href="/pics">Pics</a>
-        <span class="nav-sep" aria-hidden="true">⎯</span>
-        <a href="/labs">[ Labs ]</a>
-      </nav>
-    </header>
+<body>
+  <header class="site-header grid">
+    <a class="name" href="/">Carl Magnus Björk</a>
+    <nav id="site-menu">
+      <a href="/work">Work</a>
+      <a href="/type">Type</a>
+      <a href="/about">About</a>
+      <a href="/stills">Stills</a>
+      <a class="nav-labs" href="/labs">Labs</a>
+    </nav>
+    <a class="labs" href="/labs">Labs</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"></button>
+  </header>
 
-    <main>
-      <div class="nf">
-        <h1><span id="nf" aria-hidden="true">404</span><span class="visually-hidden">Page not found</span></h1>
-        <p class="nf-line"><span>Page not found.</span><a href="/">← Back to the start</a></p>
-      </div>
+  <main class="grid">
+    <h1 class="intro">This page doesn’t exist, or has moved.</h1>
+    <div class="caption">
+      <span>404</span>
+      <span>Page not found</span>
+      <a class="arrow" href="/">Back to the start ↗</a>
+    </div>
+  </main>
 
-      <footer>
-        <div>© <span id="y">2026</span> Carl Magnus Björk</div>
-        <marquee class="contact-marquee" scrollamount="3">Creative Director at Greenely <span class="tick" aria-hidden="true">✺</span> <a href="mailto:hello@cmbjork.com">hello@cmbjork.com</a> <span class="tick" aria-hidden="true">✴︎</span> <a href="https://www.linkedin.com/in/mgnsbjrk/">linkedin.com/mgnsbjrk</a> <span class="tick" aria-hidden="true">⚡︎</span> Stockholm, Sweden <span class="tick" aria-hidden="true">☯︎</span> Press T for text mode <span class="tick" aria-hidden="true">♥︎</span></marquee>
-      </footer>
-    </main>
+  <div class="info grid">
+
+    <footer class="site-footer">
+      <div class="footer-track">
+        <span>© 2026 Carl Magnus Björk</span>
+        <a href="mailto:hello@cmbjork.com">hello@cmbjork.com</a>
+        <a href="https://www.linkedin.com/in/mgnsbjrk/">LinkedIn</a>
+        <span>Stockholm <time id="stockholm-time" datetime=""></time></span>
+      </div>
+    </footer>
   </div>
-  <script>
-    (function () {
-      const FACES = [
-        ["Almost Swiss", [100, 400, 900]],
-        ["Spacjinx", [300, 500, 900]],
-        ["Askew", [200, 400, 600]],
-        ["Seamless", [300, 500, 700]],
-        ["Plainspoken", [200, 400, 700]],
-      ];
-      const el = document.getElementById("nf");
-      const box = el.parentElement;
-      const pick = (list) => list[Math.floor(Math.random() * list.length)];
-      let face;
-
-      // As large as the room allows, in whichever direction this typeface runs out first
-      const draw = () => {
-        el.style.fontFamily = `"${face[0]}", sans-serif`;
-        el.style.fontWeight = pick(face[1]);
-        el.style.fontSize = "200px";
-        const size = 200 * Math.min(box.clientWidth / el.offsetWidth, box.clientHeight / el.offsetHeight);
-        el.style.fontSize = size + "px";
-      };
-      const next = () => {
-        face = pick(FACES.filter((f) => f !== face));
-        document.body.classList.toggle("is-dark");
-        draw();
-      };
-
-      next();
-      window.addEventListener("resize", draw);
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const loads = FACES.flatMap(([name, weights]) => weights.map((w) => document.fonts.load(`${w} 200px "${name}"`, "404")));
-      // 2.5 flips a second: as chaotic as it gets while staying under the 3 a second limit for flashing
-      Promise.all(loads).then(() => window.setInterval(next, 400));
-    })();
-  </script>
 </body>
 </html>
