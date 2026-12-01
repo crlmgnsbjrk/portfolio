@@ -1,0 +1,176 @@
+/* Clean redesign (branch www-clean): one typeface, Askew thin, on a 12-column grid with 32px edges. */
+@font-face{
+  font-family: "Askew";
+  src: url("/fonts/askew-regular.woff2?v=f9179609") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root{
+  --bg: #f6f6f4;
+  --text: #111;
+  --link-color: #3604FE;  /* script.js picks one of four at random per visit */
+  --edge: 32px;
+  --gap: 16px;
+}
+
+*{ box-sizing: border-box; letter-spacing: -0.01em; }  /* on every element so em follows each text size */
+
+body{
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, sans-serif;  /* test; was "Inter Tight", before that "Askew" */
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+a{ color: inherit; text-decoration: none; }
+a:hover{ color: var(--link-color); }
+
+.grid{
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));  /* equal columns, content never widens one */
+  column-gap: var(--gap);
+  padding: 0 var(--edge);
+}
+
+/* Header, intro, caption row, 16:9 slideshow, then Experience and Contact */
+main.grid{ padding-bottom: var(--edge); }
+
+/* Info and footer: same light page as above */
+.info{ padding-bottom: var(--edge); }  /* main's bottom padding is the only gap above */
+
+/* Header: name at the left edge, nav from the middle (column 7), Labs at the right edge */
+.site-header{ padding-top: var(--edge); align-items: baseline; font-size: 14px; }
+.site-header .name{ grid-column: 1 / 7; font-family: "Newsreader", Georgia, serif; font-size: 18px; }  /* test: same serif as Selected work */
+.site-header nav{ grid-column: 7 / 12; display: flex; gap: 16px; }
+.site-header .labs{ grid-column: 12 / 13; justify-self: end; }
+
+/* Intro: from the middle column, a few lines */
+.intro{
+  grid-column: 7 / -1;
+  margin: clamp(64px, 9vw, 128px) 0 clamp(64px, 9vw, 128px);
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(24px, 2.5vw, 38px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+/* Caption row above the image, on the same columns as the header */
+.caption{
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  padding-bottom: 12px;
+  font-size: 14px;
+}
+.caption > *{ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.caption{ align-items: baseline; }
+.caption > :nth-child(1){ grid-column: 1 / 7; font-family: "Newsreader", Georgia, serif; font-size: 18px; }  /* test: same as the field headings */
+.caption > :nth-child(2){ grid-column: 7 / 10; }
+.caption .arrow{ grid-column: 10 / 13; justify-self: end; }
+
+/* Big slideshow, edge to edge within the margins (script.js fills .tile-show) */
+.stage{ grid-column: 1 / -1; }
+
+.tile-show{
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: rgba(0,0,0,.04);
+}
+.tile-show .tile-layer{
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  will-change: transform;
+}
+.tile-show .tile-layer.is-active{
+  opacity: 1;
+  animation: projector-in 2.4s linear both;
+}
+@keyframes projector-in{
+  0%{ transform: translate3d(0, 4%, 0) scale(1); animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+  10%{ transform: translate3d(0, -.5%, 0) scale(1.004); animation-timing-function: ease-out; }
+  17%{ transform: translate3d(0, 0, 0) scale(1.007); animation-timing-function: linear; }
+  100%{ transform: translate3d(0, 0, 0) scale(1.05); }
+}
+.tile-show::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+.tile-show.is-flashing::after{ animation: projector-flash .45s ease-out both; }
+@keyframes projector-flash{
+  0%{ opacity: .85; }
+  35%{ opacity: .25; }
+  100%{ opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce){
+  .tile-show .tile-layer.is-active,
+  .tile-show.is-flashing::after{ animation: none; }
+}
+
+/* Info: text and images alternate in four 3-column slots: text, image, text, image; contact as footer */
+.info{ font-size: 13px; line-height: 1.35; row-gap: 48px; }  /* rows follow their content, so long text breaks the even grid */
+.field h2{ margin: 0 0 12px; font-family: "Newsreader", Georgia, serif; font-size: 18px; font-weight: 400; line-height: 1.2; }  /* test: same serif as the intro */
+.field p{ margin: 0; }
+.field p + p{ margin-top: 1em; }
+.exp-head{ display: block; margin-bottom: .35em; }
+.exp-head strong{ font-weight: 500; }  /* a touch heavier, not full bold */
+.field:nth-of-type(1){ grid-column: 1 / 4; grid-row: 1; }
+.field:nth-of-type(2){ grid-column: 7 / 10; grid-row: 1; }
+.field:nth-of-type(3){ grid-column: 1 / 4; grid-row: 2; }
+.field:nth-of-type(4){ grid-column: 7 / 10; grid-row: 2; }
+.ph{ grid-row: 1 / 3; align-self: start; aspect-ratio: 3 / 4; background: rgba(0,0,0,.06); }
+.ph-1{ grid-column: 4 / 7; align-self: stretch; aspect-ratio: auto; }  /* grows so its bottom meets the longest text and the right image */
+.ph-1::before{ content: ""; display: block; padding-top: 133.333%; }  /* minimum 3:4 without widening past its 3 columns */
+.ph-2{ grid-column: 10 / 13; grid-row: 1 / 3; height: 33.333%; aspect-ratio: auto; align-self: end; }  /* aspect auto: else the 3:4 from .ph shrinks its width */  /* a third of the left image's height (same grid area), on the bottom line */
+.ph-3{ grid-column: 11 / 13; grid-row: 1; aspect-ratio: 4 / 5; }  /* small, top right, flush to the margin: a counterweight to the wide one below */
+.site-footer{ grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; margin-top: clamp(48px, 6vw, 96px); }
+.site-footer > :nth-child(1){ grid-column: 1 / 7; }
+.site-footer > :nth-child(2){ grid-column: 7 / 10; }
+.site-footer > :nth-child(3){ grid-column: 10 / 12; }
+.site-footer > :nth-child(4){ grid-column: 12 / 13; justify-self: end; white-space: nowrap; }
+
+/* Phone: edges and gaps shrink, nav drops under the name, text full width */
+@media (max-width: 720px){
+  :root{ --edge: 16px; --gap: 12px; }
+  .site-header .name{ grid-column: 1 / 10; }
+  .site-header .labs{ grid-column: 10 / 13; }
+  .site-header nav{ grid-column: 1 / -1; grid-row: 2; margin-top: 8px; }
+  .intro{ grid-column: 1 / -1; }
+  .caption > :nth-child(1){ grid-column: 1 / 7; }
+  .caption .arrow{ grid-column: 7 / 13; }
+  .caption > :nth-child(2){ display: none; }
+  .info{ row-gap: 40px; grid-template-rows: none; }
+  .ph-2{ height: auto; aspect-ratio: 3 / 2; }
+  .field:nth-of-type(n){ grid-column: 1 / -1; grid-row: auto; }
+  .ph{ grid-row: auto; margin-top: 0; }
+  .ph-1{ grid-column: 1 / 7; }
+  .ph-2{ grid-column: 7 / 13; }
+  .ph-3{ grid-column: 9 / 13; }  /* small, flush right, on its own row under the pair */
+  .site-footer > :nth-child(n){ grid-column: 1 / -1; justify-self: start; }
+}
+
+/* Section labels in capitals */
+.field h2, .caption > :nth-child(1){ text-transform: uppercase; letter-spacing: 0.02em; }
+.site-header .name{ font-style: italic; }
+
+/* Full-width statement between the slideshow and the info fields */
+.statement{ padding-top: clamp(64px, 9vw, 128px); padding-bottom: clamp(64px, 9vw, 128px); }
+.statement p{
+  grid-column: 1 / -1;
+  margin: 0;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(32px, 5vw, 80px);
+  line-height: 1.05;
+}

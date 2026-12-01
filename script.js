@@ -26,7 +26,6 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   initTextMode();
   initLoadMeter();
-  initScrambleNav();
   initDitherCards();
   initTileShows();
   initBounce();
@@ -98,36 +97,6 @@
     media.forEach((el) => {
       observer.observe(el);
       changes.observe(el, { attributes: true, attributeFilter: ["class"] });
-    });
-  }
-
-  // Menu links flicker through random characters before settling on hover
-  function initScrambleNav() {
-    if (!header || reducedMotion) return;
-    const glyphs = "!<>-_\\/[]{}=+*^?#%&@$";
-    header.querySelectorAll("nav a").forEach((link) => {
-      const original = link.textContent;
-      if (!/[a-z]/i.test(original)) return;
-      let running = false;
-      link.addEventListener("mouseenter", () => {
-        if (running) return;
-        running = true;
-        link.style.minWidth = link.offsetWidth + "px";
-        let frame = 0;
-        const frames = original.length * 3;
-        (function tick() {
-          link.textContent = [...original]
-            .map((c, i) => (i < frame / 3 || c === " " ? c : glyphs[Math.floor(Math.random() * glyphs.length)]))
-            .join("");
-          if (frame++ < frames) {
-            window.setTimeout(tick, 28);
-          } else {
-            link.textContent = original;
-            link.style.minWidth = "";
-            running = false;
-          }
-        })();
-      });
     });
   }
 
