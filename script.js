@@ -478,6 +478,25 @@
   initPortrait();
   initStockholmTime();
   initMenu();
+  initFooterMarquee();
+
+  // Clean start page: a hidden copy of the footer line makes the phone marquee loop seamlessly
+  function initFooterMarquee() {
+    const track = document.querySelector(".footer-track");
+    if (!track) return;
+    const copy = track.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    copy.querySelectorAll("a").forEach((a) => a.setAttribute("tabindex", "-1"));
+    const time = track.querySelector("time");
+    const copyTime = copy.querySelector("time");
+    if (copyTime) copyTime.removeAttribute("id");
+    track.after(copy);
+    if (time && copyTime) {
+      const sync = () => { copyTime.textContent = time.textContent; };
+      new MutationObserver(sync).observe(time, { childList: true, characterData: true, subtree: true });
+      sync();
+    }
+  }
 
   // Clean start page: the phone menu button opens the full-screen nav
   function initMenu() {
