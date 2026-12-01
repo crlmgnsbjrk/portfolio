@@ -290,9 +290,15 @@ main:has(.portrait){ padding-top: clamp(64px, 9vw, 128px); padding-bottom: clamp
 .type-list .face-nav{ grid-column: 1 / -1; margin: 0; padding-top: 0; }
 .type-list .face-link{ padding: 16px 0 20px; color: var(--text); }
 .type-list .face-link:hover{ color: var(--link-color); }
-.type-list .face-meta{ font-family: "Inter", system-ui, sans-serif; margin-top: clamp(16px, 2vw, 32px); }
+/* Meta row like the start page's caption row: label left, facts from the middle, link at the right edge */
+.type-list .face-meta{ display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: baseline; margin-top: clamp(16px, 2vw, 32px); font-family: "Inter", system-ui, sans-serif; font-size: 14px; color: var(--text); }
+.type-list .face-meta > :nth-child(1){ grid-column: 1 / 7; font-family: "Newsreader", Georgia, serif; font-size: 18px; text-transform: uppercase; letter-spacing: 0.02em; }
+.type-list .face-meta > :nth-child(2){ grid-column: 7 / 11; }
+.type-list .face-cta{ grid-column: 11 / 13; justify-self: end; margin: 0; }
 @media (max-width: 720px){
-  .type-list .face-cta{ display: block; margin: 4px 0 0; }  /* own line, flush left */
+  .type-list .face-meta > :nth-child(1){ grid-column: 1 / 8; }
+  .type-list .face-meta > :nth-child(2){ display: none; }
+  .type-list .face-cta{ grid-column: 8 / 13; }
 }
 
 /* Almost Swiss for the Type list (the old styles.css loaded it; downloaded only where used) */
