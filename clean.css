@@ -242,3 +242,18 @@ main:has(.portrait){ padding-top: clamp(64px, 9vw, 128px); padding-bottom: clamp
 
 /* script.js text mode (press T) belongs to the old design: hide its image labels */
 .text-mode-alt{ display: none; }
+
+/* Contact: a tall slideshow on the left half, the details on the right, on its bottom line */
+.contact{ padding-top: clamp(64px, 9vw, 128px); align-items: end; }
+.contact-stage{ grid-column: 1 / 7; }
+.contact-stage .tile-show{ aspect-ratio: 1 / 1; }  /* square: the details stay above the fold at 1440×900 */
+.contact-info{ grid-column: 7 / -1; }
+.contact-info h1{ margin: 0 0 clamp(32px, 4vw, 64px); font-family: "Newsreader", Georgia, serif; font-size: clamp(32px, 5vw, 80px); font-weight: 400; line-height: 1.05; }
+.contact-info dl{ margin: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gap); }
+.contact-info dl > div{ display: contents; }
+.contact-info dt{ grid-column: 1 / 3; padding: 10px 0; border-top: 1px solid rgba(0,0,0,.15); font-size: 13px; text-transform: uppercase; letter-spacing: 0.02em; }
+.contact-info dd{ grid-column: 3 / -1; margin: 0; padding: 8px 0; border-top: 1px solid rgba(0,0,0,.15); font-size: 18px; }
+@media (max-width: 720px){
+  .contact-stage, .contact-info{ grid-column: 1 / -1; }
+  .contact-info{ order: -1; margin-bottom: 40px; }
+}
