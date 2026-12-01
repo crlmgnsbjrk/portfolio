@@ -195,6 +195,7 @@ main.grid{ padding-bottom: var(--edge); }
     display: flex; overflow: hidden;
     margin-left: calc(-1 * var(--edge)); margin-right: calc(-1 * var(--edge));
     font-family: "Newsreader", Georgia, serif; font-size: 28px; line-height: 1.2;
+    padding-bottom: 32px;  /* with the 16px page edge: 48px under the line */
   }
   .footer-track, .footer-track[aria-hidden]{
     display: flex; flex-shrink: 0; gap: 1.2em; padding-right: 1.2em; white-space: nowrap;
