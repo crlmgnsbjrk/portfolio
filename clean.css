@@ -257,3 +257,23 @@ main:has(.portrait){ padding-top: clamp(64px, 9vw, 128px); padding-bottom: clamp
   .contact-stage, .contact-info{ grid-column: 1 / -1; }
   .contact-info{ order: -1; margin-bottom: 40px; }
 }
+
+/* Work: four projects staggered on the grid, big and small, each with a three-line caption */
+.work{ row-gap: clamp(64px, 8vw, 128px); }
+.work .intro{ margin-bottom: 0; }
+.project{ display: block; }
+.project img{ display: block; width: 100%; height: auto; object-fit: cover; background: rgba(0,0,0,.04); }
+.project-cap{ display: block; margin-top: 12px; font-size: 13px; line-height: 1.35; }
+.project-cap > span{ display: block; }
+.project-name{ margin-bottom: 4px; font-family: "Newsreader", Georgia, serif; font-size: 18px; text-transform: uppercase; letter-spacing: 0.02em; }
+.project:hover .project-name{ color: var(--link-color); }
+.project-northvolt{ grid-column: 1 / 8; }
+.project-sonder-labs{ grid-column: 9 / 13; align-self: end; }
+.project-sonder-labs img{ aspect-ratio: 4 / 5; }
+.project-vanitas{ grid-column: 2 / 6; grid-row: 3; }
+.project-vanitas img{ aspect-ratio: 3 / 4; object-position: center 70%; }
+.project-greenely{ grid-column: 7 / 13; grid-row: 3; align-self: start; margin-top: clamp(64px, 10vw, 160px); }
+@media (max-width: 720px){
+  .work{ row-gap: 48px; }
+  .project[class*="project-"]{ grid-column: 1 / -1; grid-row: auto; margin-top: 0; }
+}
