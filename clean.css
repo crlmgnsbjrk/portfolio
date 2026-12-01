@@ -495,3 +495,9 @@ img[data-lqip], video[data-lqip]{ background-size: cover; background-position: c
 
 /* 404: the number, as big as the page allows */
 .nf{ grid-column: 1 / -1; margin: clamp(32px, 6vw, 96px) 0 0; font-family: "Newsreader", Georgia, serif; font-size: calc((100vw - 2 * var(--edge)) / 1.78); font-weight: 400; line-height: .8; }  /* "404" runs edge to edge */
+.nf-row{ grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; margin-top: 32px; font-size: 14px; }
+.nf-row p{ grid-column: 1 / 7; margin: 0; font-family: "Newsreader", Georgia, serif; font-size: 16px; text-transform: uppercase; }  /* like the field labels */
+.nf-row nav{ grid-column: 7 / -1; display: flex; flex-wrap: wrap; gap: 16px; }  /* from the nav column */
+.nf-row a{ color: var(--text); text-decoration: none; }
+.nf-row a:hover{ color: var(--link-color); }
+@media (max-width: 720px){ .nf-row p, .nf-row nav{ grid-column: 1 / -1; } .nf-row nav{ margin-top: 12px; } }
