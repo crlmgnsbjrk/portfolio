@@ -477,6 +477,20 @@
   updateHeaderColor();
   initPortrait();
   initStockholmTime();
+  initMenu();
+
+  // Clean start page: the phone menu button opens the full-screen nav
+  function initMenu() {
+    const button = document.querySelector(".menu-toggle");
+    if (!button) return;
+    const setOpen = (open) => {
+      document.body.classList.toggle("menu-open", open);
+      button.setAttribute("aria-expanded", String(open));
+      button.setAttribute("aria-label", open ? "Close menu" : "Menu");
+    };
+    button.addEventListener("click", () => setOpen(!document.body.classList.contains("menu-open")));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+  }
 
   // About: the portrait follows the pointer over the name; a click opens it in an overlay
   function initPortrait() {

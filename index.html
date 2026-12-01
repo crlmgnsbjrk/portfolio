@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz@0,6..72;1,6..72&display=swap">
-  <link rel="stylesheet" href="/clean.css?v=49">
-  <script src="/script.js?v=31" defer></script>
+  <link rel="stylesheet" href="/clean.css?v=50">
+  <script src="/script.js?v=32" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script type="application/ld+json">
   {
@@ -42,13 +42,15 @@
 <body>
   <header class="site-header grid">
     <a class="name" href="/" aria-current="page">Carl Magnus Björk</a>
-    <nav>
+    <nav id="site-menu">
       <a href="/work">Work</a>
       <a href="/type">Type</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
+      <a class="nav-labs" href="/labs">Labs</a>
     </nav>
     <a class="labs" href="/labs">Labs</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"></button>
   </header>
 
   <main class="grid">

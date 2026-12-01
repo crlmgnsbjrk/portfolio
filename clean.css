@@ -48,6 +48,20 @@ main.grid{ padding-bottom: var(--edge); }
 .site-header .name{ grid-column: 1 / 7; font-family: "Newsreader", Georgia, serif; font-size: 18px; }  /* test: same serif as Selected work */
 .site-header nav{ grid-column: 7 / 12; display: flex; gap: 16px; }
 .site-header .labs{ grid-column: 12 / 13; justify-self: end; }
+.nav-labs, .menu-toggle{ display: none; }  /* phone only */
+
+/* Phone menu button: a thin plus that turns into a cross */
+.menu-toggle{
+  position: relative; z-index: 11;
+  width: 24px; height: 24px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer;
+}
+.menu-toggle::before, .menu-toggle::after{
+  content: ""; position: absolute; left: 2px; right: 2px; top: 50%; height: 1px; background: currentColor;
+  transition: transform .3s ease;
+}
+.menu-toggle::after{ transform: rotate(90deg); }
+.menu-open .menu-toggle::before{ transform: rotate(45deg); }
+.menu-open .menu-toggle::after{ transform: rotate(135deg); }
 
 /* Intro: from the middle column, a few lines */
 .intro{
@@ -144,9 +158,23 @@ main.grid{ padding-bottom: var(--edge); }
 /* Phone: edges and gaps shrink, nav drops under the name, text full width */
 @media (max-width: 720px){
   :root{ --edge: 16px; --gap: 12px; }
-  .site-header .name{ grid-column: 1 / 10; }
-  .site-header .labs{ grid-column: 10 / 13; }
-  .site-header nav{ grid-column: 1 / -1; grid-row: 2; margin-top: 8px; }
+  .site-header{ align-items: center; }
+  .site-header .name{ grid-column: 1 / 11; position: relative; z-index: 11; }
+  .site-header .labs{ display: none; }
+  .menu-toggle{ display: block; grid-column: 12 / 13; justify-self: end; }
+  .nav-labs{ display: block; }
+  /* Menu: full-screen sheet, big serif links set from the bottom */
+  .site-header nav{
+    position: fixed; inset: 0; z-index: 10;
+    display: flex; flex-direction: column; justify-content: flex-end; gap: 0;
+    padding: var(--edge);
+    background: var(--bg);
+    font-family: "Newsreader", Georgia, serif; font-size: 48px; line-height: 1.1;
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  .site-header nav a{ letter-spacing: -0.02em; }
+  .menu-open .site-header nav{ opacity: 1; visibility: visible; }
+  .menu-open{ overflow: hidden; }
   .intro{ grid-column: 1 / -1; }
   .caption > :nth-child(1){ grid-column: 1 / 7; }
   .caption .arrow{ grid-column: 7 / 13; }
