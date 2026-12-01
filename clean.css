@@ -187,7 +187,13 @@ main.grid{ padding-bottom: var(--edge); }
   .ph-2{ grid-column: 7 / 13; }
   .ph-1, .ph-2, .ph-3{ grid-row: 5; }  /* the row after the four fields; change if fields are added */
   .ph-3{ grid-column: 10 / 13; align-self: start; }  /* small, flush right, above the wide one */
-  .site-footer > :nth-child(n){ grid-column: 1 / -1; justify-self: start; }
+  /* Footer in two columns: contact on top, © and the clock under */
+  .site-footer{ row-gap: 4px; }
+  .site-footer > :nth-child(n){ justify-self: start; }
+  .site-footer > :nth-child(1){ grid-column: 1 / 7; grid-row: 2; }
+  .site-footer > :nth-child(2){ grid-column: 1 / 7; grid-row: 1; }
+  .site-footer > :nth-child(3){ grid-column: 7 / 13; grid-row: 1; }
+  .site-footer > :nth-child(4){ grid-column: 7 / 13; grid-row: 2; }
 }
 
 /* Section labels in capitals */
