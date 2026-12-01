@@ -44,7 +44,7 @@ main.grid{ padding-bottom: var(--edge); }
 .info{ padding-bottom: var(--edge); }  /* main's bottom padding is the only gap above */
 
 /* Header: name at the left edge, nav from the middle (column 7), Labs at the right edge */
-.site-header{ padding-top: var(--edge); align-items: baseline; font-size: 14px; }
+.site-header{ position: sticky; top: 0; z-index: 10; padding-top: var(--edge); padding-bottom: 16px; background: var(--bg); align-items: baseline; font-size: 14px; }
 .site-header .name{ grid-column: 1 / 7; font-family: "Newsreader", Georgia, serif; font-size: 15px; }  /* about as big as the 14px nav: the serif runs small */
 .site-header nav{ grid-column: 7 / 12; display: flex; gap: 16px; }
 .site-header .labs{ grid-column: 12 / 13; justify-self: end; }
