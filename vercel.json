@@ -1,6 +1,9 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/contact", "destination": "/", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/labs/quarks", "destination": "https://quarks-chi.vercel.app/" },
     { "source": "/labs/u-plus", "destination": "https://u-plus-nu.vercel.app/" },
