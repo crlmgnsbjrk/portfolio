@@ -258,22 +258,25 @@ main:has(.portrait){ padding-top: clamp(64px, 9vw, 128px); padding-bottom: clamp
   .contact-info{ order: -1; margin-bottom: 40px; }
 }
 
-/* Work: four projects staggered on the grid, big and small, each with a three-line caption */
-.work{ row-gap: clamp(64px, 8vw, 128px); }
-.work .intro{ margin-bottom: 0; }
-.project{ display: block; }
-.project img{ display: block; width: 100%; height: auto; object-fit: cover; background: rgba(0,0,0,.04); }
-.project-cap{ display: block; margin-top: 12px; font-size: 13px; line-height: 1.35; }
-.project-cap > span{ display: block; }
-.project-name{ margin-bottom: 4px; font-family: "Newsreader", Georgia, serif; font-size: 18px; text-transform: uppercase; letter-spacing: 0.02em; }
+/* Work: one big row of projects that scrolls sideways, bleeding off the right edge */
+.work{ padding-bottom: 0; }
+.work .intro{ grid-column: 1 / 5; margin: clamp(48px, 6vw, 96px) 0 48px; font-size: 18px; line-height: 1.25; }  /* small lead, so the row gets the height */
+.work-row{
+  display: flex; gap: var(--gap);
+  overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--edge);
+  padding: 0 var(--edge) 24px;
+  scrollbar-width: thin;
+}
+.project{ flex: 0 0 clamp(260px, min(30vw, calc((100vh - 360px) * .8)), 560px); scroll-snap-align: start; }  /* image and caption fit in the first view */
+.project img{ display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: rgba(0,0,0,.04); }
+.project-title{ display: block; margin-top: 12px; font-family: "Newsreader", Georgia, serif; font-size: 18px; line-height: 1.2; }
+.project-name{ text-transform: uppercase; letter-spacing: 0.02em; }
+.project-title em, .project-role, .project-specs em{ font-family: "Newsreader", Georgia, serif; font-style: italic; }
+.project-role{ display: block; font-size: 15px; }
+.project-specs{ display: flex; justify-content: space-between; gap: var(--gap); margin-top: 16px; font-size: 13px; line-height: 1.35; }
+.project-specs em{ text-align: right; }
 .project:hover .project-name{ color: var(--link-color); }
-.project-northvolt{ grid-column: 1 / 8; }
-.project-sonder-labs{ grid-column: 9 / 13; align-self: end; }
-.project-sonder-labs img{ aspect-ratio: 4 / 5; }
-.project-vanitas{ grid-column: 2 / 6; grid-row: 3; }
-.project-vanitas img{ aspect-ratio: 3 / 4; object-position: center 70%; }
-.project-greenely{ grid-column: 7 / 13; grid-row: 3; align-self: start; margin-top: clamp(64px, 10vw, 160px); }
 @media (max-width: 720px){
-  .work{ row-gap: 48px; }
-  .project[class*="project-"]{ grid-column: 1 / -1; grid-row: auto; margin-top: 0; }
+  .project{ flex-basis: 78vw; }
+  .work .intro{ grid-column: 1 / -1; }
 }

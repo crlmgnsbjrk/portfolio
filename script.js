@@ -479,6 +479,21 @@
   initStockholmTime();
   initMenu();
   initFooterMarquee();
+  initWorkRow();
+
+  // Clean Work page: a normal mouse wheel scrolls the project row sideways until it reaches an end
+  function initWorkRow() {
+    const row = document.querySelector(".work-row");
+    if (!row) return;
+    row.addEventListener("wheel", (e) => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;  // trackpads already scroll sideways
+      const max = row.scrollWidth - row.clientWidth;
+      if ((e.deltaY > 0 && row.scrollLeft < max - 1) || (e.deltaY < 0 && row.scrollLeft > 0)) {
+        e.preventDefault();
+        row.scrollBy({ left: e.deltaY, behavior: "auto" });
+      }
+    }, { passive: false });
+  }
 
   // Clean start page: a hidden copy of the footer line makes the phone marquee loop seamlessly
   function initFooterMarquee() {
