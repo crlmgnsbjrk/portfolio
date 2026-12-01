@@ -14,6 +14,10 @@
   --gap: 16px;
 }
 
+/* Inter and Newsreader, self-hosted: Latin subset, only the weights the site uses (Inter 400–500, Newsreader 400) */
+@font-face{ font-family: "Inter"; src: url("/fonts/inter-var.woff2") format("woff2"); font-weight: 400 500; font-style: normal; font-display: swap; }
+@font-face{ font-family: "Newsreader"; src: url("/fonts/newsreader-var.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+
 *{ box-sizing: border-box; letter-spacing: 0; }  /* every font at its own spacing, everywhere */
 
 body{
@@ -377,7 +381,7 @@ main:has(.portrait){ padding-top: clamp(64px, 9vw, 128px); padding-bottom: clamp
 /* Typeface pages (type-<slug>.html): the old specimen widgets from type.css, on the light page */
 .type-face{ --muted: var(--text); --line: rgba(0,0,0,.15); --card: rgba(0,0,0,.04); padding: 0 var(--edge); }
 .type-face .face-link{ padding: clamp(24px, 3vw, 48px) 0 clamp(16px, 2vw, 28px); border-top: 0; }
-.type-face .face-name{ font-size: clamp(64px, 12vw, 200px); line-height: 1.1; }  /* room for the descenders above the rule */
+.type-face .face-name{ font-size: clamp(40px, 12vw, 200px); line-height: 1.1; }  /* room for the descenders above the rule */
 .type-face .face-pager{ display: flex; justify-content: space-between; }
 
 /* Typeface page top: the name, then one ruled row: kind, six facts, the light/dark switch */
@@ -488,3 +492,6 @@ img[data-lqip], video[data-lqip]{ background-size: cover; background-position: c
   .media .half, .media .third{ grid-column: 1 / -1; }
   .case-pager{ font-size: 28px; }
 }
+
+/* 404: the number, as big as the page allows */
+.nf{ grid-column: 1 / -1; margin: clamp(32px, 6vw, 96px) 0 0; font-family: "Newsreader", Georgia, serif; font-size: calc((100vw - 2 * var(--edge)) / 1.78); font-weight: 400; line-height: .8; }  /* "404" runs edge to edge */
