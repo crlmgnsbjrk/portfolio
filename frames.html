@@ -18,7 +18,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="/clean.css?v=121">
+  <link rel="stylesheet" href="/clean.css?v=122">
   <script src="/script.js?v=35" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -39,26 +39,14 @@
 
   <main class="pics grid">
     <h1 class="visually-hidden">Frames</h1>
-    <!-- Add pictures in any order, any format; the columns sort them out:
-         <figure class="pic"><img src="/img/pics/pic-01.jpg" alt="…" width="2400" height="1600" loading="lazy"></figure>
-         shortcut: grey placeholders below, swap them for real pictures before launch -->
+    <!-- Stills and films in any order, any shape; the columns sort them out. Originals go in
+         originals/frames/, then ./build-media.sh frames. A film:
+         <figure class="pic"><video autoplay muted loop playsinline preload="metadata" poster="/img/frames/NAME-poster.jpg" width="W" height="H" aria-label="…"><source src="/img/frames/NAME.mp4" type="video/mp4"></video></figure> -->
     <div class="pics-grid">
-      <div class="pic pic-ph" style="aspect-ratio: 4 / 5"></div>
-      <div class="pic pic-ph" style="aspect-ratio: 3 / 2"></div>
-      <div class="pic pic-ph" style="aspect-ratio: 1 / 1"></div>
-      <div class="pic pic-ph" style="aspect-ratio: 2 / 3"></div>
-      <div class="pic pic-ph" style="aspect-ratio: 4 / 3"></div>
-      <div class="pic pic-ph" style="aspect-ratio: 3 / 4"></div>
-      <div class="pic pic-ph" style="aspect-ratio: 16 / 9"></div>
-      <div class="pic pic-ph" style="aspect-ratio: 4 / 5"></div>
-      <div class="pic pic-ph" style="aspect-ratio: 1 / 1"></div>
-      <div class="pic pic-ph" style="aspect-ratio: 3 / 2"></div>
-      <div class="pic pic-ph" style="aspect-ratio: 2 / 3"></div>
-      <div class="pic pic-ph" style="aspect-ratio: 4 / 3"></div>
-      <div class="pic pic-ph" style="aspect-ratio: 3 / 4"></div>
-      <div class="pic pic-ph" style="aspect-ratio: 4 / 5"></div>
-      <div class="pic pic-ph" style="aspect-ratio: 3 / 2"></div>
-      <div class="pic pic-ph" style="aspect-ratio: 1 / 1"></div>
+      <figure class="pic"><video autoplay muted loop playsinline preload="metadata" poster="/img/frames/frames-slow-dance-01-poster.jpg" width="1024" height="768" aria-label="Two young people slow-dancing in a small futuristic kitchen" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAMCAIAAADkharWAAAACXBIWXMAAAAAAAAAAQCEeRdzAAACLElEQVR4nBWRzW7TQACE1/baazuxUyd1VPJTNVFbIfUEFw5AFYkcQD3CrQ/ACe59gL4D4g1opR6QoOdQFKlFUIlLaVPUvziuG9ux08Trn10Hc58ZfTPDfPrw1nXd/b2DIAikxsOtra1YnmNZloIZAIAd3W1vb0dXF7lc7tWbF71eD3a+7rfb7ffvXnc6HQLI0ZePanMNIcQwTJIko97vJ03Eryyvr6/f3dPhnQyVvHR02FVkuPigzOcLmSh0TEaSUk6ilCo5XivUZnHwo3vgToEsy/DGZjDGU2/caAjpbCCK4lgY8zw/Oz8vFApYZKMogpxoWRZSlWJRgI/WFnzfD2ilWCwmJBQE4XivW6lU6qtLrVbr56/DOI55jlOLEmQ4wzDgcHCdpdbLSJaxYwcT26qWdRJitbHYxxOWiSmZ6nmulOf6t6lpmnDkJITgaOJLkmQFqmEMOW012yQO0t7JRWg4YRiOHZLRX1vclYmhKgYZq6bPZ+6AAEyZ4+7B5uYmSqPB4EqgVFXVNPYlATVXFv5enkCSr5o4/v7t1radSk1y7Mk4UnY/d583wX96EQ3JuG+MSqU4pyUkYuHonjs7u4lDDkJRZvFyTTu1HEnIbqAAUJCmWWOWhbbtup6vygp0zX6lNMdzJOtQXdKzH5Q/bklDhE5pCnRN0HVdRiCbPkpYQggMkwQiVJgXNjZenl4anueV50v3vnfp4SyizPPlev3ps8c7OzuBw+KI/ANoXCB24EQnlAAAAABJRU5ErkJggg==)" data-lqip><source src="/img/frames/frames-slow-dance-01.mp4" type="video/mp4"></video></figure>
+      <figure class="pic"><picture><source srcset="/img/frames/frames-coral-suit-01.avif" type="image/avif"><img src="/img/frames/frames-coral-suit-01.jpg" alt="A person in a coral check suit holding a giant red hibiscus" width="1376" height="2048" loading="lazy" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAYCAIAAAB8wupbAAAACXBIWXMAAACBAAAAgABzDXkEAAAAXGVYSWZJSSoACAAAAAMAaYcNAAEAAAAyAAAAAAEEAAEAAAAQAAAAAQEEAAEAAAAYAAAAAAAAAAMAAaADAAEAAAABAAAAAqADAAEAAAAQAAAAA6ADAAEAAAAYAAAAXAAAAMGcLCsAAAN0SURBVHicPVRLb1tFFJ7nfdrxI3YUN7hJXUpdlUJZsEENyy6ChJBY8ltY8UuoWFfqBlGyKCgLWtUSKFJJQynQJA6Na7v1je9j5s6DMzbqLM6d0cx3zvnO+c7FX319B2PMvAAvFkIIW0sphS/sDbJgkSVaa2vdnkVRBB/C+FsAxcTBMACtXVprmSUAc5sg9OBDyf+At2vpDxBgtTULlPPCGHM4SgkcCFnYZWILqzVytxYbY5aOWBj4ywO8phhSQDd/vTcej2kYQrYHNz+HK2mpewKZE8IiOjv88zAI6r1erynyyWQS7e8FoxFe5Z1u98nw/U6nM/JrxjjyDvDX74+eP32aFXat/pm3fi2stYogGkklXpY8VmzwY397e3bhI4MR0CEEsSRJWq2WMnw6nTbWckxYXMpesyEwj0sUhRbLbMHTUXJlffbbz81ms9v/pMiSvbvf1Ov1K9cv5bPZyt+vdJGRL748WVvjizoDxJGW53PlB4MH38Mh0q96t27Zq51f7u9/uNE7ODj45/H9nZ0dRjaWVYYoLMulkFoWCRQ4oKQeRs1MfNx552gqxki/Pn02OTmMuytQXY1cJdlqO9Y2rTX8PM8h1dmbcdxdj3lFzIcVn4vs7N7dby3/DuIXyoJTphVJ09QpgtIzRn94vH97faPTveR3Nnd3d9MkLcuS+xxSUkaHYcg+3d7MsqyUFuSlpQYX/ctXjo+PG4F3Y+tiSlKIbKiF5opSO9IKF+EKr1HMYUGKjL349+Th4NGND66DILc2qwhVjXXSKs0CwAgxTrrQF6wIMgbM/OJ6vbXaOHt5OksFEIUWQ3hom1OrTzxEgL/DQP/BxziHQrNc68IYqQy8L5UbhlKXrkpFqZayXygUrHptMhDOTAjNeQFWu/dSSgySBoDUtigKj7HF+IA/Mi8FCE4maYX52M6QUUL4R0en84wBdTbPMrOQosuPKmKJlNQ1Ecm4EidDPR5Pnp9IIUS/32y328wjXBmFtYG5UcJFgbDVau387Aiu5xNzPtYez6/1L1eqpecplqRCKcU4DJf2OYM4U52HjebeHz/d3no35nROcefqBc/TyxlkUuiyVLIw0AYoPLAeUflkOhzV6SAZdt9r8xUtseQwDzDT2jAKvxL4IWBioB3aVfqcqgeDh1HsHY5evMlyRJFU0CZkDVGl/Q+JsP3lqn0nTAAAAABJRU5ErkJggg==)" data-lqip></picture></figure>
+      <figure class="pic"><video autoplay muted loop playsinline preload="metadata" poster="/img/frames/frames-desert-highway-01-poster.jpg" width="640" height="480" aria-label="A woman on a desert highway under a huge night sky, hair in the wind" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAMCAIAAADkharWAAAACXBIWXMAAAAAAAAAAQCEeRdzAAABi0lEQVR4nD1Sy44TQQxsu7vnkR6U7MIBRUJwI7/NjR/hyN6DhHJYaQGxQslkM+mXbTwTRGnkQ6vK5bIHwoed917QAQAZMMYAk1a5gVkLkhARUlU4362cc6KfiAW40VTAC1Vorp7Z60upUoprQlCBQTUANjPYaN9/EJqVbpEJWkB0IfTWWlygmv+CzKID0DIMl/lFbDYW3Wbo1MHZBW7xYVBqYVNKmQqnlKJXFZlqUTO8WQ8a2nloFB5UNbdSFI4x/ok1JWwya4usTprh7V2nzLbFvu/vexyGIRGfz+dfF7hcbHOlGF1MRTvEOTO67Z1rW/+qwxDa96+b3e7jj+fTfr9Hi6XvxinHSJcIOZuYKSVy9Pu7X69XDAGHQBs5PbalPn37+nTE7XbLxymO42lM6pAKT9PkPn3+oiOtPOhI7zZRSROZw+HwHEMpD3XZz+0siEaj63o0KKBHQTlmG3+eXqKMkz1fs/J0VyKwaEBIxeB007VyUrVUNDLl9BLnW13r/Cd4i7fDa61MWv8CUs1DY6WIVhwAAAAASUVORK5CYII=)" data-lqip><source src="/img/frames/frames-desert-highway-01.mp4" type="video/mp4"></video></figure>
+      <figure class="pic"><video autoplay muted loop playsinline preload="metadata" poster="/img/frames/frames-bedroom-night-01-poster.jpg" width="1344" height="768" aria-label="A cosy bedroom at night in moonlight" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAJCAIAAAC0SDtlAAAACXBIWXMAAAAAAAAAAQCEeRdzAAABhUlEQVR4nBWQy0sbYRTFv8f9Mo/MJCYzJdTGiqRuBA0Ibkoo3Tbgv5i9u/4BXbrLQgQfJYKkKdRgyJh5xHnke/TOWZ977u8c2vpyYYzpwWY4HD7ePxRFIQTPsizmH8fjcbw/nE6n4f7BYDD47IvJZAIgmECL5K7rMsZMLUoIo0KwRgMAtNaUw3zxV7dtzQCC7qflcimYM5tHX8+ORqPRr7t1GIak1amqiur09KBrsRgvy9Urz1Ywv72WUoJFaMeJtv2rn9d+21+8zAuvEwSBzeHYo0oTpVQhzPfzY1B5igTaqOffd69P9/1+3/NOPNdphx8wVbgeApdKx3GcJ29psgFtNCEkVjbbie2urNbp++NNnuftsIf00OrVeHsBehTljt+CbnePUsobDkorialVtd1skj//1rZtc7GYGcOFhR5FsDLA5Y9vdSHaxIk0YWVZYqVDKbP4LYqiLFohTJGm2AGb1D+XsxvLsnijmSRJaQSOWkhaR0hDjLGbPo6ab99RptoZo/4D6OjL3WmZhLcAAAAASUVORK5CYII=)" data-lqip><source src="/img/frames/frames-bedroom-night-01.mp4" type="video/mp4"></video></figure>
     </div>
   </main>
 
