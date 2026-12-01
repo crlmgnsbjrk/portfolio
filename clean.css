@@ -230,11 +230,11 @@ main.grid{ padding-bottom: var(--edge); }
 .portrait img{ display: block; width: 100%; height: auto; background: rgba(0,0,0,.04); }
 /* Portrait on the left half; the second half of the text beside it, on its bottom line */
 .stage.portrait{ grid-column: 1 / 7; }
-.about-text{ grid-column: 7 / -1; align-self: end; margin: 0; font-family: "Newsreader", Georgia, serif; font-size: clamp(24px, 2.5vw, 38px); font-weight: 400; line-height: 1.1; }
+.about-text{ grid-column: 7 / -1; align-self: end; margin: 0 0 -.322em; font-family: "Newsreader", Georgia, serif; font-size: clamp(24px, 2.5vw, 38px); font-weight: 400; line-height: 1.1; }
 main:has(.portrait){ padding-top: clamp(64px, 9vw, 128px); padding-bottom: clamp(64px, 9vw, 128px); }
 @media (max-width: 720px){
   .stage.portrait, .about-text{ grid-column: 1 / -1; }
-  .about-text{ margin-top: 48px; }
+  .about-text{ margin: 48px 0 0; }
 }
 @media (min-width: 721px){
   .about-info .field:nth-of-type(1){ grid-column: 1 / 4; grid-row: 1; }
@@ -493,6 +493,5 @@ img[data-lqip], video[data-lqip]{ background-size: cover; background-position: c
   .case-pager{ font-size: 28px; }
 }
 
-/* 404: small, in the middle of the screen, no footer */
-:root{ --nf-top: 70px; }  /* about the header's height: the same room above and below centres it */
-.nf{ grid-column: 1 / -1; display: grid; place-items: center; min-height: calc(100svh - 2 * var(--nf-top)); margin: 0; font-family: "Newsreader", Georgia, serif; font-size: 16px; font-weight: 400; }
+/* 404: small, in the middle of the page; 240px leaves room for header and footer without scrolling */
+.nf{ grid-column: 1 / -1; display: grid; place-items: center; min-height: calc(100svh - 240px); margin: 0; font-family: "Newsreader", Georgia, serif; font-size: 16px; font-weight: 400; }
