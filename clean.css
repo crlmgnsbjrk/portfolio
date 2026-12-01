@@ -402,3 +402,25 @@ main:has(.portrait){ padding-top: clamp(64px, 9vw, 128px); padding-bottom: clamp
 :root[data-theme="dark"] .info{ --line: rgba(242, 241, 236, .16); }
 .type-face .license-mail{ font-family: var(--face), "Inter", system-ui, sans-serif; color: var(--text); }  /* the download link in the typeface itself, text colour (the blue is too dark on black) */
 .type-face .license-mail:hover{ color: var(--link-color); }
+
+/* Labs: one lab per row, its live animation on the left half, name, text and a ruled list on the right */
+.labs-list{ row-gap: clamp(48px, 6vw, 96px); padding-bottom: var(--edge); }
+.labs-list .intro{ margin-bottom: 0; }
+.lab{ grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: end; background: var(--bg); }  /* anim.js reads this background */
+.lab .x-media{ grid-column: 1 / 7; display: block; position: relative; }
+.lab .x-media canvas{ display: block; width: 100%; aspect-ratio: 16 / 9; color: var(--text); background: rgba(0,0,0,.04); }
+.lab-info{ grid-column: 7 / -1; }
+.lab-info h2{ margin: 0 0 16px; font-family: "Newsreader", Georgia, serif; font-size: clamp(28px, 3vw, 44px); font-weight: 400; line-height: 1.05; }
+.lab-info h2 span{ color: rgba(0,0,0,.45); }
+.lab-info h2 a:hover{ color: var(--link-color); }
+.lab-info p{ max-width: 52ch; margin: 0 0 24px; font-size: 15px; line-height: 1.4; }
+.lab .x-details{ margin: 0; border-top: 1px solid rgba(0,0,0,.15); font-size: 13px; line-height: 1.35; }
+.lab .x-details .row{ display: grid; grid-template-columns: 1fr 2fr; column-gap: var(--gap); padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,.15); }
+.lab .x-details dt{ color: rgba(0,0,0,.5); }
+.lab .x-details dd{ margin: 0; }
+.lab .x-details a:hover{ color: var(--link-color); }
+.x-grade-label{ position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0 5%; text-align: center; color: #fff; font-family: "Newsreader", Georgia, serif; font-size: clamp(28px, 4vw, 64px); line-height: 1; pointer-events: none; }
+@media (max-width: 720px){
+  .lab .x-media, .lab-info{ grid-column: 1 / -1; }
+  .lab-info{ margin-top: 16px; }
+}
