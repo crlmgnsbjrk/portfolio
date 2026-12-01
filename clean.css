@@ -83,7 +83,7 @@ main.grid{ padding-bottom: var(--edge); }
 }
 .caption > *{ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .caption{ align-items: baseline; }
-.caption > :nth-child(1){ grid-column: 1 / 7; font-family: "Newsreader", Georgia, serif; font-size: 18px; }  /* test: same as the field headings */
+.caption > :nth-child(1){ grid-column: 1 / 7; font-family: "Newsreader", Georgia, serif; font-size: 16px; }  /* test: same as the field headings */
 .caption > :nth-child(2){ grid-column: 7 / 10; }
 .caption .arrow{ grid-column: 10 / 13; justify-self: end; }
 
@@ -136,7 +136,7 @@ main.grid{ padding-bottom: var(--edge); }
 
 /* Info: text and images alternate in four 3-column slots: text, image, text, image; contact as footer */
 .info{ font-size: 13px; line-height: 1.35; row-gap: 48px; }  /* rows follow their content, so long text breaks the even grid */
-.field h2{ margin: 0 0 12px; font-family: "Newsreader", Georgia, serif; font-size: 18px; font-weight: 400; line-height: 1.2; }  /* test: same serif as the intro */
+.field h2{ margin: 0 0 12px; font-family: "Newsreader", Georgia, serif; font-size: 16px; font-weight: 400; line-height: 1.2; }  /* test: same serif as the intro */
 .field p{ margin: 0; }
 .field p + p{ margin-top: 1em; }
 .exp-head{ display: block; margin-bottom: .35em; }
@@ -384,7 +384,7 @@ main:has(.portrait){ padding-top: clamp(64px, 9vw, 128px); padding-bottom: clamp
 
 /* Typeface page top: the name, then one ruled row: kind, six facts, the light/dark switch */
 .type-face .type-hero{ display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: baseline; padding: 16px 0 0; margin-bottom: clamp(64px, 8vw, 120px); border-top: 1px solid var(--line); overflow: visible; }
-.type-face .type-kicker{ grid-column: 1 / 3; margin: 0; font-family: "Newsreader", Georgia, serif; font-size: 18px; color: var(--text); }
+.type-face .type-kicker{ grid-column: 1 / 3; margin: 0; font-family: "Newsreader", Georgia, serif; font-size: 16px; color: var(--text); }
 .type-face .type-facts{ grid-column: 3 / 12; display: flex; justify-content: space-between; gap: var(--gap); white-space: nowrap; font-family: "Inter", system-ui, sans-serif; font-size: 13px; line-height: 1.35; }
 .type-face .type-facts dt{ color: var(--muted); }
 .theme-toggle{ grid-column: 12 / 13; justify-self: end; padding: 0; border: 0; background: none; color: var(--text); font: 13px/1.35 "Inter", system-ui, sans-serif; cursor: pointer; }
