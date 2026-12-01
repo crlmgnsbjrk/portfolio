@@ -493,5 +493,6 @@ img[data-lqip], video[data-lqip]{ background-size: cover; background-position: c
   .case-pager{ font-size: 28px; }
 }
 
-/* 404: small, in the middle of the page */
-.nf{ grid-column: 1 / -1; display: grid; place-items: center; min-height: calc(100svh - 240px); margin: 0; font-family: "Newsreader", Georgia, serif; font-size: 16px; font-weight: 400; }  /* 240px: header and footer, so the page fits without scrolling */
+/* 404: small, in the middle of the screen, no footer */
+:root{ --nf-top: 70px; }  /* about the header's height: the same room above and below centres it */
+.nf{ grid-column: 1 / -1; display: grid; place-items: center; min-height: calc(100svh - 2 * var(--nf-top)); margin: 0; font-family: "Newsreader", Georgia, serif; font-size: 16px; font-weight: 400; }
