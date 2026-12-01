@@ -481,6 +481,7 @@
   initFooterMarquee();
   initWorkRow();
   initThemeToggle();
+  initLoops();
 
   // Typeface pages: a light/dark switch, remembered per visitor (the head sets it before paint)
   function initThemeToggle() {
@@ -588,6 +589,20 @@
     overlay.addEventListener("click", close);
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && overlay.classList.contains("is-open")) close();
+    });
+  }
+
+  // Muted looping films (Frames): Safari sometimes stops at the end or leaves a film paused after it
+  // scrolls out of view, so restart on "ended" and play again whenever it is back on screen.
+  function initLoops() {
+    const play = (v) => v.play().catch(() => {});  // blocked (Low Power Mode): the poster stays
+    const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting && e.target.paused) play(e.target);
+    }));
+    document.querySelectorAll("video[autoplay][loop]").forEach((v) => {
+      v.muted = true;  // Safari only autoplays films it knows are muted
+      v.addEventListener("ended", () => { v.currentTime = 0; play(v); });
+      seen.observe(v);
     });
   }
 
