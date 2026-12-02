@@ -25,26 +25,37 @@
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Hover pan: the image follows the pointer inside its box; clip-path keeps it there (transition in clean.css)
+  // Hover pan: the image follows the pointer inside its box; clip-path keeps it there.
+  // Eased per frame here, not with CSS transitions: Safari stutters when every pointermove restarts one.
   if (!reducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    const S = 1.06, D = 3; // zoom, and max drift in % (D may be at most (S - 1) * 50 or an edge shows)
-    const pan = (img, x, y, s) => {
-      img.style.transform = `translate(${x}%, ${y}%) scale(${s})`;
-      const k = (v) => (50 - (50 + v) / s).toFixed(3) + "%";
-      img.style.clipPath = `inset(${k(y)} ${k(-x)} ${k(-y)} ${k(x)})`;
-    };
+    const S = 1.06, D = 3, EASE = 0.08; // zoom, max drift in % (at most (S - 1) * 50 or an edge shows), share of the way per frame
     document.querySelectorAll("main img").forEach((img) => {
+      const cur = { x: 0, y: 0, s: 1 }, to = { x: 0, y: 0, s: 1 };
+      let frame = 0;
+      const tick = () => {
+        let moving = false;
+        for (const key in cur) {
+          cur[key] += (to[key] - cur[key]) * EASE;
+          if (Math.abs(to[key] - cur[key]) > 0.001) moving = true;
+          else cur[key] = to[key];
+        }
+        const k = (v) => (50 - (50 + v) / cur.s).toFixed(3) + "%";
+        img.style.transform = `translate(${cur.x.toFixed(3)}%, ${cur.y.toFixed(3)}%) scale(${cur.s.toFixed(4)})`;
+        img.style.clipPath = `inset(${k(cur.y)} ${k(-cur.x)} ${k(-cur.y)} ${k(cur.x)})`;
+        frame = moving ? requestAnimationFrame(tick) : 0;
+      };
+      const go = () => { if (!frame) frame = requestAnimationFrame(tick); };
       img.addEventListener("pointermove", (e) => {
-        // Pointer position in the untransformed box: undo the current (possibly mid-transition) translate + scale
+        // Pointer position in the untransformed box, undoing the current translate + scale
         const r = img.getBoundingClientRect();
-        const m = new DOMMatrix(getComputedStyle(img).transform);
-        const w = r.width / m.a, h = r.height / m.d;
-        const px = (e.clientX - (r.left + r.width / 2 - m.e)) / w; // -0.5 … 0.5
-        const py = (e.clientY - (r.top + r.height / 2 - m.f)) / h;
+        const w = r.width / cur.s, h = r.height / cur.s;
         const c = (v) => Math.max(-0.5, Math.min(0.5, v));
-        pan(img, -c(px) * 2 * D, -c(py) * 2 * D, S);
+        const px = c((e.clientX - (r.left + r.width / 2 - (cur.x / 100) * w)) / w);
+        const py = c((e.clientY - (r.top + r.height / 2 - (cur.y / 100) * h)) / h);
+        Object.assign(to, { x: -px * 2 * D, y: -py * 2 * D, s: S });
+        go();
       });
-      img.addEventListener("pointerleave", () => pan(img, 0, 0, 1));
+      img.addEventListener("pointerleave", () => { Object.assign(to, { x: 0, y: 0, s: 1 }); go(); });
     });
   }
   initTextMode();
