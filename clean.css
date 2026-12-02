@@ -470,6 +470,7 @@ a.tile:hover .tile-cap{ color: var(--link-color); }  /* a coming-soon tile is no
 .media .half{ grid-column: span 6; }
 .media .third{ grid-column: span 4; aspect-ratio: auto; }
 .media .half.natural{ aspect-ratio: auto; }
+.media .center{ grid-column: 4 / 10; }  /* a single portrait, centred */
 .media .focus-low{ object-position: 50% 80%; }
 .media .contain{ object-fit: contain; background-color: #040100; }
 .media .tile-show, .media .sound-wrap{ grid-column: 1 / -1; position: relative; }
