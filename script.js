@@ -29,7 +29,7 @@
   // Eased per frame here, not with CSS transitions: Safari stutters when every pointermove restarts one.
   if (!reducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     const S = 1.06, D = 3, EASE = 0.08; // zoom, max drift in % (at most (S - 1) * 50 or an edge shows), share of the way per frame
-    document.querySelectorAll("main img").forEach((img) => {
+    document.querySelectorAll("main img, .ph img").forEach((img) => {
       const cur = { x: 0, y: 0, s: 1 }, to = { x: 0, y: 0, s: 1 };
       let frame = 0;
       const tick = () => {
