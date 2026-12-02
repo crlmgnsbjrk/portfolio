@@ -25,16 +25,26 @@
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Hover pan: the image follows the pointer a little inside its box (the look is in clean.css)
+  // Hover pan: the image follows the pointer inside its box; clip-path keeps it there (transition in clean.css)
   if (!reducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const S = 1.06, D = 3; // zoom, and max drift in % (D may be at most (S - 1) * 50 or an edge shows)
+    const pan = (img, x, y, s) => {
+      img.style.transform = `translate(${x}%, ${y}%) scale(${s})`;
+      const k = (v) => (50 - (50 + v) / s).toFixed(3) + "%";
+      img.style.clipPath = `inset(${k(y)} ${k(-x)} ${k(-y)} ${k(x)})`;
+    };
     document.querySelectorAll("main img").forEach((img) => {
       img.addEventListener("pointermove", (e) => {
-        // offsetX/Y are in the image's own, untransformed box; max drift 3.5% stays inside the 8% zoom
-        img.style.setProperty("--s", "1.08");
-        img.style.setProperty("--x", ((0.5 - e.offsetX / img.offsetWidth) * 7).toFixed(2) + "%");
-        img.style.setProperty("--y", ((0.5 - e.offsetY / img.offsetHeight) * 7).toFixed(2) + "%");
+        // Pointer position in the untransformed box: undo the current (possibly mid-transition) translate + scale
+        const r = img.getBoundingClientRect();
+        const m = new DOMMatrix(getComputedStyle(img).transform);
+        const w = r.width / m.a, h = r.height / m.d;
+        const px = (e.clientX - (r.left + r.width / 2 - m.e)) / w; // -0.5 … 0.5
+        const py = (e.clientY - (r.top + r.height / 2 - m.f)) / h;
+        const c = (v) => Math.max(-0.5, Math.min(0.5, v));
+        pan(img, -c(px) * 2 * D, -c(py) * 2 * D, S);
       });
-      img.addEventListener("pointerleave", () => ["--s", "--x", "--y"].forEach((v) => img.style.removeProperty(v)));
+      img.addEventListener("pointerleave", () => pan(img, 0, 0, 1));
     });
   }
   initTextMode();

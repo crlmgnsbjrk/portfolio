@@ -505,12 +505,7 @@ img[data-lqip], video[data-lqip]{ background-size: cover; background-position: c
 /* 404: small, in the middle of the page; 240px leaves room for header and footer without scrolling */
 .nf{ grid-column: 1 / -1; display: grid; place-items: center; min-height: calc(100svh - 240px); margin: 0; font-family: "Newsreader", Georgia, serif; font-size: 16px; font-weight: 400; }
 
-/* Hover pan: an image grows a touch and drifts with the pointer (script.js sets --s/--x/--y); clip-path keeps it inside its own box */
+/* Hover pan: script.js sets transform + clip-path on main images; this only eases them */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference){
-  main img{
-    --s: 1; --x: 0%; --y: 0%;
-    transform: translate(var(--x), var(--y)) scale(var(--s));
-    clip-path: inset(calc(50% - (50% + var(--y)) / var(--s)) calc(50% - (50% - var(--x)) / var(--s)) calc(50% - (50% - var(--y)) / var(--s)) calc(50% - (50% + var(--x)) / var(--s)));
-    transition: transform .9s cubic-bezier(.2, .8, .2, 1), clip-path .9s cubic-bezier(.2, .8, .2, 1);
-  }
+  main img{ transition: transform .6s cubic-bezier(.2, .8, .2, 1), clip-path .6s cubic-bezier(.2, .8, .2, 1); }
 }
