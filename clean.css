@@ -490,7 +490,7 @@ img[data-lqip], video[data-lqip]{ background-size: cover; background-position: c
 .case-pager a:hover{ color: var(--link-color); }
 .case-pager .prev{ grid-column: 1 / 7; }
 .case-pager .next{ grid-column: 7 / -1; text-align: right; }
-.case-pager::after{ content: ""; position: absolute; top: 50%; left: 50%; height: 1em; transform: translateY(-50%); border-left: 1px solid var(--text); }  /* short vertical rule in the middle gutter, as tall as the names */
+.case-pager::after{ content: ""; position: absolute; top: 0; bottom: clamp(24px, 3vw, 48px); left: 50%; border-left: 1px solid var(--text); }  /* vertical rule from the top rule down to the foot of the names (bottom = the pager's bottom padding) */
 
 @media (max-width: 800px){
   .case-name, .case-text{ grid-column: 1 / -1; }
