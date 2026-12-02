@@ -183,7 +183,6 @@ main.grid{ padding-bottom: var(--edge); }
     opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
   }
   .menu-open .site-header nav{ opacity: 1; visibility: visible; }
-  .site-header nav a[aria-current="page"]{ text-decoration: none; }
   .menu-open{ overflow: hidden; }
   .intro{ grid-column: 1 / -1; }
   .caption > :nth-child(1){ grid-column: 1 / 7; }
@@ -231,8 +230,8 @@ main.grid{ padding-bottom: var(--edge); }
   line-height: 1.05;
 }
 
-/* Current page in the nav */
-.site-header nav a[aria-current="page"]{ text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+/* Current page in the nav (not in the phone menu) */
+@media (min-width: 721px){ .site-header nav a[aria-current="page"]{ text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; } }
 
 /* About: portrait as the big image, two text columns, then four info fields side by side */
 .portrait{ margin: 0; }
