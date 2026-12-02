@@ -17,6 +17,7 @@
 /* Inter and Newsreader, self-hosted: Latin subset, only the weights the site uses (Inter 400–500, Newsreader 400) */
 @font-face{ font-family: "Inter"; src: url("/fonts/inter-var.woff2") format("woff2"); font-weight: 400 500; font-style: normal; font-display: swap; }
 @font-face{ font-family: "Newsreader"; src: url("/fonts/newsreader-var.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face{ font-family: "Caslon Arrows"; src: url("/fonts/caslon-arrows.woff2") format("woff2"); font-display: swap; unicode-range: U+2190, U+2192; }  /* only ← and → from Libre Caslon Condensed */
 
 *{ box-sizing: border-box; letter-spacing: 0; }  /* every font at its own spacing, everywhere */
 
@@ -492,7 +493,7 @@ img[data-lqip], video[data-lqip]{ background-size: cover; background-position: c
 .case-pager .next{ grid-column: 7 / -1; text-align: right; }
 .case-pager .prev::before{ content: "← "; }
 .case-pager .next::after{ content: " →"; }
-.case-pager .prev::before, .case-pager .next::after{ font-family: "Inter", system-ui, sans-serif; }  /* Newsreader has no arrows; Inter does, so they look the same on every device */
+.case-pager .prev::before, .case-pager .next::after{ font-family: "Caslon Arrows", "Newsreader", serif; }  /* Newsreader has no arrows; these come from Libre Caslon, the same on every device */
 
 @media (max-width: 800px){
   .case-name, .case-text{ grid-column: 1 / -1; }
