@@ -24,6 +24,19 @@
   });
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Hover pan: the image follows the pointer a little inside its box (the look is in clean.css)
+  if (!reducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll("main img").forEach((img) => {
+      img.addEventListener("pointermove", (e) => {
+        // offsetX/Y are in the image's own, untransformed box; max drift 2% stays inside the 5% zoom
+        img.style.setProperty("--s", "1.05");
+        img.style.setProperty("--x", ((0.5 - e.offsetX / img.offsetWidth) * 4).toFixed(2) + "%");
+        img.style.setProperty("--y", ((0.5 - e.offsetY / img.offsetHeight) * 4).toFixed(2) + "%");
+      });
+      img.addEventListener("pointerleave", () => ["--s", "--x", "--y"].forEach((v) => img.style.removeProperty(v)));
+    });
+  }
   initTextMode();
   initLoadMeter();
   initDitherCards();
