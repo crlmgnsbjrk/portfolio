@@ -48,7 +48,6 @@
     });
   }
   initTextMode();
-  initLoadMeter();
   initDitherCards();
   initTileShows();
   initBounce();
@@ -79,47 +78,6 @@
       if (e.key.toLowerCase() !== "t" || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
       apply(!root.classList.contains("text-mode"));
-    });
-  }
-
-  // Netscape-style status bar: [████░░░░░░] 4/10 while the images in view load, then "Done"
-  function initLoadMeter() {
-    if (window.location.pathname.startsWith("/work")) return;  // not on Work and the cases
-    const media = [...document.querySelectorAll("img[data-lqip], video[data-lqip]")];
-    if (!media.length || !("IntersectionObserver" in window)) return;
-    const meter = document.createElement("div");
-    meter.className = "load-meter is-done";
-    meter.setAttribute("aria-hidden", "true");
-    document.body.appendChild(meter);
-
-    const requested = new Set();
-    let hideTimer;
-    const render = () => {
-      const total = requested.size;
-      const loaded = [...requested].filter((el) => el.classList.contains("is-loaded")).length;
-      if (!total) return;
-      window.clearTimeout(hideTimer);
-      if (loaded < total) {
-        const cells = Math.round((loaded / total) * 10);
-        meter.textContent = `Loading [${"█".repeat(cells)}${"░".repeat(10 - cells)}] ${loaded}/${total}`;
-        meter.classList.remove("is-done");
-      } else if (!meter.classList.contains("is-done")) {
-        meter.textContent = "Done";
-        hideTimer = window.setTimeout(() => meter.classList.add("is-done"), 900);
-      }
-    };
-    // Roughly the distance at which browsers start lazy-loading
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => entry.isIntersecting && requested.add(entry.target));
-        render();
-      },
-      { rootMargin: "1200px 0px" }
-    );
-    const changes = new MutationObserver(render);
-    media.forEach((el) => {
-      observer.observe(el);
-      changes.observe(el, { attributes: true, attributeFilter: ["class"] });
     });
   }
 
