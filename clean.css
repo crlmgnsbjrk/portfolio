@@ -492,6 +492,7 @@ img[data-lqip], video[data-lqip]{ background-size: cover; background-position: c
 .case-pager .next{ grid-column: 7 / -1; text-align: right; }
 .case-pager .prev::before{ content: "← "; }
 .case-pager .next::after{ content: " →"; }
+.case-pager .prev::before, .case-pager .next::after{ font-family: "Inter", system-ui, sans-serif; }  /* Newsreader has no arrows; Inter does, so they look the same on every device */
 
 @media (max-width: 800px){
   .case-name, .case-text{ grid-column: 1 / -1; }
