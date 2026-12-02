@@ -490,6 +490,8 @@ img[data-lqip], video[data-lqip]{ background-size: cover; background-position: c
 .case-pager a:hover{ color: var(--link-color); }
 .case-pager .prev{ grid-column: 1 / 7; }
 .case-pager .next{ grid-column: 7 / -1; text-align: right; }
+.case-pager .prev::before{ content: "← "; }
+.case-pager .next::after{ content: " →"; }
 
 @media (max-width: 800px){
   .case-name, .case-text{ grid-column: 1 / -1; }
