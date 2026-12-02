@@ -17,7 +17,6 @@
 /* Inter and Newsreader, self-hosted: Latin subset, only the weights the site uses (Inter 400–500, Newsreader 400) */
 @font-face{ font-family: "Inter"; src: url("/fonts/inter-var.woff2") format("woff2"); font-weight: 400 500; font-style: normal; font-display: swap; }
 @font-face{ font-family: "Newsreader"; src: url("/fonts/newsreader-var.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face{ font-family: "Caslon Arrows"; src: url("/fonts/caslon-arrows.woff2") format("woff2"); font-display: swap; unicode-range: U+2190, U+2192; }  /* only ← and → from Libre Caslon Condensed */
 
 *{ box-sizing: border-box; letter-spacing: 0; }  /* every font at its own spacing, everywhere */
 
@@ -486,14 +485,12 @@ img[data-lqip], video[data-lqip]{ background-size: cover; background-position: c
 .play-toggle.is-playing::before{ content: ""; display: inline-block; width: 10px; height: 11px; margin: 0 1px; border: solid currentColor; border-width: 0 3px; box-sizing: border-box; }
 
 /* The other cases: one ruled row, big serif */
-.case-pager{ grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; margin-top: clamp(64px, 9vw, 128px); padding: clamp(24px, 3vw, 48px) 0; border-top: 1px solid var(--text); font-family: "Newsreader", Georgia, serif; font-size: clamp(36px, 4.5vw, 64px); line-height: 1.1; }
+.case-pager{ position: relative; grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; margin-top: clamp(64px, 9vw, 128px); padding: clamp(24px, 3vw, 48px) 0; border-top: 1px solid var(--text); font-family: "Newsreader", Georgia, serif; font-size: clamp(36px, 4.5vw, 64px); line-height: 1.1; }
 .case-pager a{ color: var(--text); text-decoration: none; }
 .case-pager a:hover{ color: var(--link-color); }
 .case-pager .prev{ grid-column: 1 / 7; }
 .case-pager .next{ grid-column: 7 / -1; text-align: right; }
-.case-pager .prev::before{ content: "← "; }
-.case-pager .next::after{ content: " →"; }
-.case-pager .prev::before, .case-pager .next::after{ font-family: "Caslon Arrows", "Newsreader", serif; }  /* Newsreader has no arrows; these come from Libre Caslon, the same on every device */
+.case-pager::after{ content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px solid var(--text); }  /* vertical rule in the middle gutter, hanging from the top rule */
 
 @media (max-width: 800px){
   .case-name, .case-text{ grid-column: 1 / -1; }
