@@ -499,7 +499,7 @@ img[data-lqip], video[data-lqip]{ background-size: cover; background-position: c
   .case-info .field:nth-of-type(n){ grid-column: span 6; }
   .media{ gap: 12px; }
   .media .half, .media .third{ grid-column: 1 / -1; }
-  .case-pager{ font-size: 28px; }
+  .case-pager{ font-size: 20px; }
 }
 
 /* 404: small, in the middle of the page; 240px leaves room for header and footer without scrolling */
