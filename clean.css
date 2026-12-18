@@ -474,6 +474,13 @@ a.tile:hover .tile-cap > :first-child{ text-decoration: underline; text-decorati
 .media .focus-low{ object-position: 50% 80%; }
 .media .contain{ object-fit: contain; background-color: #040100; }
 .media .tile-show, .media .sound-wrap{ grid-column: 1 / -1; position: relative; }
+/* Scroll slideshow (.scroll-show): the frame sticks while the page scrolls past, one picture per stretch of scroll */
+.media .scroll-show{ grid-column: 1 / -1; }
+.js .media .scroll-show{ grid-column: 1 / -1; height: calc(var(--n, 1) * 60vh + 100vh); }
+.js .scroll-show-frame{ position: sticky; top: var(--header-h, 64px); height: calc(100vh - var(--header-h, 64px) - var(--edge)); }
+.js .scroll-show figure{ position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; visibility: hidden; }
+.js .scroll-show figure.is-active{ visibility: visible; }
+.js .media .scroll-show img{ flex: 0 1 auto; min-height: 0; width: auto; height: auto; max-width: 100%; aspect-ratio: auto; object-fit: contain; }
 img[data-lqip], video[data-lqip]{ background-size: cover; background-position: center; background-repeat: no-repeat; }
 .js [data-lqip]:not(.is-loaded){ image-rendering: pixelated; }
 [data-lqip].is-loaded{ background-image: none !important; }

@@ -63,6 +63,7 @@
   initTileShows();
   initBounce();
   initSoundToggles();
+  initScrollShows();
   initTicks();
 
   // Press T: the whole site as a 90s text-only browser would render it
@@ -103,6 +104,25 @@
       turn++;
       marks.forEach((mark, i) => { mark.textContent = glyphs[(i + turn) % glyphs.length]; });
     }, 700);
+  }
+
+  // Scroll slideshows: the sticky frame shows the picture for how far the section has scrolled.
+  function initScrollShows() {
+    document.querySelectorAll(".scroll-show").forEach((show) => {
+      const figs = show.querySelectorAll("figure");
+      show.style.setProperty("--n", figs.length);
+      let last = -1;
+      const update = () => {
+        document.documentElement.style.setProperty("--header-h", document.querySelector(".site-header").offsetHeight + "px");
+        const r = show.getBoundingClientRect();
+        const p = -r.top / Math.max(1, r.height - window.innerHeight);
+        const i = Math.max(0, Math.min(figs.length - 1, Math.floor(p * figs.length)));
+        if (i !== last) { figs.forEach((f, j) => f.classList.toggle("is-active", j === i)); last = i; }
+      };
+      update();
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+    });
   }
 
   // Muted autoplay films (video[data-sound]) get a button that turns the sound on and starts over
