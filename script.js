@@ -64,6 +64,7 @@
   initBounce();
   initSoundToggles();
   initScrollShows();
+  initMixGrids();
   initTicks();
 
   // Press T: the whole site as a 90s text-only browser would render it
@@ -104,6 +105,44 @@
       turn++;
       marks.forEach((mark, i) => { mark.textContent = glyphs[(i + turn) % glyphs.length]; });
     }, 700);
+  }
+
+  // Mix grids: ten cells from data-tiles ("path/name": name.avif, or name.jpg where AVIF won't load);
+  // every data-interval ms one random cell swaps to a picture not on show, once it has loaded.
+  function initMixGrids() {
+    document.querySelectorAll(".mix-grid[data-tiles]").forEach((grid) => {
+      const pool = grid.dataset.tiles.trim().split(/\s+/).map((p) => "/" + p.replace(/^\//, ""));
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      const probe = new Image();
+      probe.onload = () => start(".avif");
+      probe.onerror = () => start(".jpg");
+      probe.src = pool[0] + ".avif";
+      function start(ext) {
+        const cells = pool.slice(0, 10).map((path) => {
+          const img = document.createElement("img");
+          img.alt = "";
+          img.src = path + ext;
+          grid.appendChild(img);
+          return img;
+        });
+        if (reducedMotion || pool.length <= cells.length) return;
+        let waiting = false;
+        window.setInterval(() => {
+          if (document.hidden || waiting) return;
+          const shown = cells.map((c) => c.getAttribute("src"));
+          const free = pool.map((p) => p + ext).filter((src) => !shown.includes(src));
+          const src = free[Math.floor(Math.random() * free.length)];
+          const cell = cells[Math.floor(Math.random() * cells.length)];
+          const next = new Image();
+          waiting = true;
+          next.onload = next.onerror = () => { waiting = false; cell.src = src; };
+          next.src = src;
+        }, Number(grid.dataset.interval) || 400);
+      }
+    });
   }
 
   // Scroll slideshows: the sticky frame shows the picture for how far the section has scrolled.
