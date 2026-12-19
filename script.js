@@ -147,7 +147,8 @@
 
   // Scroll slideshows: the sticky frame shows the picture for how far the section has scrolled.
   function initScrollShows() {
-    document.querySelectorAll(".scroll-show").forEach((show) => {
+    if (window.matchMedia("(max-width: 720px)").matches) return; // phones: the pictures stack (clean.css)
+  document.querySelectorAll(".scroll-show").forEach((show) => {
       const figs = show.querySelectorAll("figure");
       const frame = show.querySelector(".scroll-show-frame");
       const first = show.querySelector("img");
