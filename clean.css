@@ -480,14 +480,10 @@ a.tile:hover .tile-cap > :first-child{ text-decoration: underline; text-decorati
 
 /* Scroll slideshow (.scroll-show): the frame sticks while the page scrolls past, one picture per stretch of scroll */
 .media .scroll-show{ grid-column: 1 / -1; }
-@media (min-width: 721px){
-  .js .scroll-show-frame{ position: sticky; top: var(--header-h, 64px); max-height: calc(100vh - var(--header-h, 64px) - var(--edge)); }  /* aspect-ratio from the first picture, height of the section: script.js */
-  .js .scroll-show figure{ position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; visibility: hidden; }
-  .js .scroll-show figure.is-active{ visibility: visible; }
-  .js .media .scroll-show img{ flex: 0 1 auto; min-height: 0; width: auto; height: auto; max-width: 100%; aspect-ratio: auto; object-fit: contain; }
-}
-/* Phones: the pictures simply stack, no sticky frame */
-@media (max-width: 720px){ .media .scroll-show{ display: grid; gap: inherit; } .scroll-show figure{ margin: 0; } }
+.js .scroll-show-frame{ position: sticky; top: var(--header-h, 64px); max-height: calc(100vh - var(--header-h, 64px) - var(--edge)); }  /* aspect-ratio from the first picture, height of the section: script.js */
+.js .scroll-show figure{ position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; visibility: hidden; }
+.js .scroll-show figure.is-active{ visibility: visible; }
+.js .media .scroll-show img{ flex: 0 1 auto; min-height: 0; width: auto; height: auto; max-width: 100%; aspect-ratio: auto; object-fit: contain; }
 img[data-lqip], video[data-lqip]{ background-size: cover; background-position: center; background-repeat: no-repeat; }
 .js [data-lqip]:not(.is-loaded){ image-rendering: pixelated; }
 [data-lqip].is-loaded{ background-image: none !important; }

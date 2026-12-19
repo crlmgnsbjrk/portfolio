@@ -147,10 +147,16 @@
 
   // Scroll slideshows: the sticky frame shows the picture for how far the section has scrolled.
   function initScrollShows() {
-    if (window.matchMedia("(max-width: 720px)").matches) return; // phones: the pictures stack (clean.css)
-  document.querySelectorAll(".scroll-show").forEach((show) => {
+    document.querySelectorAll(".scroll-show").forEach((show) => {
       const figs = show.querySelectorAll("figure");
       const frame = show.querySelector(".scroll-show-frame");
+      if (window.matchMedia("(max-width: 720px)").matches) { // phones: the standing versions, from data-portrait
+        show.querySelectorAll("figure[data-portrait]").forEach((f) => {
+          const p = f.dataset.portrait, img = f.querySelector("img"), src = f.querySelector("source");
+          if (src) src.srcset = p + ".avif";
+          img.src = p + ".jpg"; img.width = 1080; img.height = 1340; img.style.backgroundImage = "";
+        });
+      }
       const first = show.querySelector("img");
       // The frame takes the first picture's shape, so the sticky stretch ends right under it
       if (first && first.getAttribute("width")) frame.style.aspectRatio = first.getAttribute("width") + " / " + first.getAttribute("height");
@@ -159,9 +165,11 @@
       const size = () => {
         document.documentElement.style.setProperty("--header-h", document.querySelector(".site-header").offsetHeight + "px");
         show.style.height = frame.offsetHeight + figs.length * step() + "px";
+        const head = document.querySelector(".site-header").offsetHeight; // centre the frame in the space under the header
+        frame.style.top = Math.max(head, (window.innerHeight + head - frame.offsetHeight) / 2) + "px";
       };
       const update = () => {
-        const top = document.querySelector(".site-header").offsetHeight;
+        const top = parseFloat(frame.style.top);
         const p = (top - show.getBoundingClientRect().top) / (figs.length * step());
         const i = Math.max(0, Math.min(figs.length - 1, Math.floor(p * figs.length)));
         if (i !== last) { figs.forEach((f, j) => f.classList.toggle("is-active", j === i)); last = i; }
