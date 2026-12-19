@@ -149,18 +149,26 @@
   function initScrollShows() {
     document.querySelectorAll(".scroll-show").forEach((show) => {
       const figs = show.querySelectorAll("figure");
-      show.style.setProperty("--n", figs.length);
+      const frame = show.querySelector(".scroll-show-frame");
+      const first = show.querySelector("img");
+      // The frame takes the first picture's shape, so the sticky stretch ends right under it
+      if (first && first.getAttribute("width")) frame.style.aspectRatio = first.getAttribute("width") + " / " + first.getAttribute("height");
+      const step = () => 0.6 * window.innerHeight;  // scroll per picture
       let last = -1;
-      const update = () => {
+      const size = () => {
         document.documentElement.style.setProperty("--header-h", document.querySelector(".site-header").offsetHeight + "px");
-        const r = show.getBoundingClientRect();
-        const p = -r.top / Math.max(1, r.height - window.innerHeight);
+        show.style.height = frame.offsetHeight + figs.length * step() + "px";
+      };
+      const update = () => {
+        const top = document.querySelector(".site-header").offsetHeight;
+        const p = (top - show.getBoundingClientRect().top) / (figs.length * step());
         const i = Math.max(0, Math.min(figs.length - 1, Math.floor(p * figs.length)));
         if (i !== last) { figs.forEach((f, j) => f.classList.toggle("is-active", j === i)); last = i; }
       };
+      size();
       update();
       window.addEventListener("scroll", update, { passive: true });
-      window.addEventListener("resize", update);
+      window.addEventListener("resize", () => { size(); update(); });
     });
   }
 
