@@ -20,6 +20,8 @@
 
 *{ box-sizing: border-box; letter-spacing: 0; }  /* every font at its own spacing, everywhere */
 
+html, body{ overflow-x: clip; }  /* no sideways scroll on phones; clip, not hidden, so sticky still works */
+
 body{
   margin: 0;
   background: var(--bg);
