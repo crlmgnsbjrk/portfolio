@@ -474,6 +474,7 @@ a.tile:hover .tile-cap > :first-child{ text-decoration: underline; text-decorati
 .media .half{ grid-column: span 6; }
 .media .third{ grid-column: span 4; aspect-ratio: auto; }
 .media .half.natural{ aspect-ratio: auto; }
+.media .half.centre{ grid-column: 4 / 10; }
 .media .focus-low{ object-position: 50% 80%; }
 .media .contain{ object-fit: contain; background-color: #040100; }
 .media .tile-show, .media .sound-wrap{ grid-column: 1 / -1; position: relative; }
@@ -542,7 +543,7 @@ img[data-lqip], video[data-lqip]{ background-size: cover; background-position: c
   .case-text{ margin-top: 24px; }
   .case-info .field:nth-of-type(n){ grid-column: span 6; }
   .media{ gap: 12px; }
-  .media .half, .media .third{ grid-column: 1 / -1; }
+  .media .half, .media .half.centre, .media .third{ grid-column: 1 / -1; }
   .case-pager{ font-size: 28px; }
 }
 
