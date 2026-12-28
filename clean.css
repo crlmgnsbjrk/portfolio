@@ -271,8 +271,8 @@ main:has(.portrait){ padding-top: clamp(64px, 9vw, 128px); padding-bottom: clamp
   .contact-info{ order: -1; margin-bottom: 40px; }
 }
 
-/* Work: start-page intro, then a presentation grid: four equal tiles left,
-   one big tile right spanning both rows; one-line captions, all on shared lines */
+/* Work: start-page intro, then two mirrored rows: two standing tiles and one
+   big one, then the big one first; one-line captions, all on shared lines */
 .work-grid{ --gap: 32px; row-gap: 32px; padding-bottom: var(--edge); }
 .work-grid .intro{ margin-bottom: clamp(32px, 6vw, 96px); }  /* same intro as the start page; the row gap adds the rest */
 .tile{ display: flex; flex-direction: column; }
@@ -283,16 +283,17 @@ a.tile:hover{ color: inherit; }
 a.tile:hover .tile-cap > :first-child{ text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }  /* the name, like the current page in the nav; a coming-soon tile is no link */
 .tile-s1{ grid-column: 1 / 4; grid-row: 2; }
 .tile-s2{ grid-column: 4 / 7; grid-row: 2; }
-.tile-s3{ grid-column: 1 / 4; grid-row: 3; }
-.tile-s4{ grid-column: 4 / 7; grid-row: 3; }
-.tile-big{ grid-column: 7 / 13; grid-row: 2 / 4; }
-.tile-big picture{ flex: 1; }
-.tile-big img{ height: 100%; aspect-ratio: auto; }  /* fills both rows, so its bottom meets the lower small tiles */
+.tile-s3{ grid-column: 7 / 10; grid-row: 3; }
+.tile-s4{ grid-column: 10 / 13; grid-row: 3; }
+.tile-big{ grid-column: 7 / 13; grid-row: 2; }
+.tile-big2{ grid-column: 1 / 7; grid-row: 3; }
+.tile[class*="tile-s"] picture{ flex: 1; min-height: 0; position: relative; }
+.tile[class*="tile-s"] img{ position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }  /* as tall as the big tile beside it */
 @media (max-width: 720px){
   .work-grid{ --gap: 12px; row-gap: 24px; }
   .tile[class*="tile-"]{ grid-row: auto; }
-  .tile-big{ grid-column: 1 / -1; }
-  .tile-big img{ aspect-ratio: 16 / 10; }
+  .tile-big, .tile-big2{ grid-column: 1 / -1; }
+  .tile[class*="tile-s"] img{ position: static; height: auto; aspect-ratio: 3 / 4; }
   .tile-s1, .tile-s3{ grid-column: 1 / 7; }
   .tile-s2, .tile-s4{ grid-column: 7 / -1; }
 }
