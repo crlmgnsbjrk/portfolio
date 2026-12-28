@@ -618,7 +618,7 @@
 
   // About: the portrait follows the pointer over the name; a click opens it in an overlay
   function initPortrait() {
-    const link = document.querySelector("[data-portrait]");
+    const link = document.querySelector("a[data-portrait], button[data-portrait]");
     if (!link) {
       return;
     }

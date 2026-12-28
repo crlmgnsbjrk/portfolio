@@ -480,6 +480,36 @@ a.tile:hover .tile-cap > :first-child{ text-decoration: underline; text-decorati
 .media .mix-grid{ grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: inherit; }
 .media .mix-grid img{ aspect-ratio: 4 / 5; object-fit: cover; }
 
+/* Klämdag: wordmark film in a frame, watercolour swatches, and one flavour at a time (illustration, then dish .25s later) */
+.media .logo-film{ width: 100%; aspect-ratio: 16 / 9; border: 0; pointer-events: none; }
+.media .swatches{ grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(32px, 4vw, 64px) var(--edge); padding: clamp(32px, 6vw, 96px); background: #FFFDF9; color: #1D1A17; font-size: 16px; text-align: center; }
+.swatches figure{ margin: 0; }
+.media .swatches img{ max-width: 330px; margin: 8px auto; aspect-ratio: 1; object-fit: contain; }
+.media .flavours{ grid-column: 1 / -1; position: relative; aspect-ratio: 16 / 9; background: #F7F1E3; overflow: hidden; }
+.media .flavours img{ position: absolute; height: auto; aspect-ratio: 4 / 5; }
+.media .flavours .still{ left: 10.8333%; top: 12.963%; width: 33.3333%; }
+.media .flavours .dish{ left: 55%; top: 0; width: 45%; }
+.flavours .f1, .flavours .f2, .flavours .f3, .flavours .f4{ opacity: 0; }
+@media (prefers-reduced-motion: no-preference){
+  .flavours .still.f1{ animation: 13s flavour-1 step-end infinite; }
+  .flavours .dish.f1{ animation: 13s flavour-1 .25s step-end infinite; }
+  @keyframes flavour-1{ 0%{ opacity: 0; } 20%, 100%{ opacity: 1; } }
+  .flavours .still.f2{ animation: 13s flavour-2 step-end infinite; }
+  .flavours .dish.f2{ animation: 13s flavour-2 .25s step-end infinite; }
+  @keyframes flavour-2{ 0%{ opacity: 0; } 40%, 100%{ opacity: 1; } }
+  .flavours .still.f3{ animation: 13s flavour-3 step-end infinite; }
+  .flavours .dish.f3{ animation: 13s flavour-3 .25s step-end infinite; }
+  @keyframes flavour-3{ 0%{ opacity: 0; } 60%, 100%{ opacity: 1; } }
+  .flavours .still.f4{ animation: 13s flavour-4 step-end infinite; }
+  .flavours .dish.f4{ animation: 13s flavour-4 .25s step-end infinite; }
+  @keyframes flavour-4{ 0%{ opacity: 0; } 80%, 100%{ opacity: 1; } }
+}
+@media (max-width: 800px){
+  .media .swatches{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .media .flavours{ aspect-ratio: 390 / 844; }
+  .media .flavours .still{ left: 16.1538%; top: 1.5403%; width: 67.6923%; }
+  .media .flavours .dish{ left: 0; top: 42.1801%; width: 100%; }
+}
 /* Scroll slideshow (.scroll-show): the frame sticks while the page scrolls past, one picture per stretch of scroll */
 .media .scroll-show{ grid-column: 1 / -1; }
 .js .scroll-show-frame{ width: 100%; position: sticky; top: var(--header-h, 64px); max-height: calc(100vh - var(--header-h, 64px) - var(--edge)); }  /* aspect-ratio from the first picture, height of the section: script.js */
