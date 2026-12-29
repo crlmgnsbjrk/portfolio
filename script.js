@@ -289,6 +289,8 @@
         current = (current + 1) % layers.length;
         layers[current].classList.add("is-active");
         load(current + 1);
+        // Let go of the picture before last, or phones run out of memory
+        if (layers.length > 3) layers[(current + layers.length - 2) % layers.length].style.backgroundImage = "";
         if (show.dataset.fx === "projector") {
           // restart the flash: drop the class, force a reflow, add it again
           show.classList.remove("is-flashing");
