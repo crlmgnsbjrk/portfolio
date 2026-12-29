@@ -1,4 +1,13 @@
 (function () {
+  // Own visits stay out of Vercel Analytics: open /?me once per browser to switch counting off, /?me=on to switch it back
+  try {
+    const me = new URLSearchParams(location.search).get("me");
+    if (me === "on") localStorage.removeItem("own-visit");
+    else if (me !== null) localStorage.setItem("own-visit", "1");
+    if (me !== null) alert(me === "on" ? "Dina besök räknas igen." : "Dina besök räknas inte i den här webbläsaren.");
+    if (localStorage.getItem("own-visit")) (window.vaq = window.vaq || []).push(["beforeSend", () => null]);
+  } catch (e) {}  // storage blocked: the visit is counted as usual
+
   const linkColors = ["#3604FE", "#24DD4F", "#F4452A", "#852AF4"];
   const randomColor = linkColors[Math.floor(Math.random() * linkColors.length)];
   document.documentElement.style.setProperty("--link-color", randomColor);
